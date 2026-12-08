@@ -108,11 +108,15 @@ p{margin:0}
 /* ---------- work ---------- */
 .mail{display:grid; grid-template-columns:240px 1fr}
 .mail aside{background:var(--win-2); border-right:.5px solid var(--sep); padding:18px 14px; display:grid; gap:4px; align-content:start}
-.mail aside div{padding:10px 12px; border-radius:10px; font-size:14px}
-.mail aside div b{display:block; font-size:14px}
-.mail aside div span{color:var(--muted); font-size:13px}
-.mail aside .on{background:var(--accent); color:#fff}
-.mail aside .on span{color:rgba(255,255,255,.8)}
+.mail aside button{all:unset; cursor:pointer; padding:10px 12px; border-radius:10px; font-size:14px; transition:background .15s}
+.mail aside button:hover{background:color-mix(in srgb, var(--text) 6%, transparent)}
+.mail aside button b{display:block; font-size:14px}
+.mail aside button span{color:var(--muted); font-size:13px}
+.mail aside button[aria-selected="true"]{background:var(--accent); color:#fff}
+.mail aside button[aria-selected="true"] span{color:rgba(255,255,255,.8)}
+.mail aside button:focus-visible{outline:3px solid color-mix(in srgb, var(--accent) 55%, transparent)}
+.mail article{animation:jobin .25s ease}
+@keyframes jobin{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
 .mail article{padding:clamp(22px,4vw,44px)}
 .mail h3{font-size:clamp(26px,3vw,36px); font-weight:800; line-height:1.1}
 .mail .meta{color:var(--muted); font-size:14.5px; margin-top:8px}
@@ -277,7 +281,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
   .pbody{grid-template-columns:1fr}
   .toy{border-left:0; border-top:.5px solid var(--sep)}
   .mail{grid-template-columns:1fr}
-  .mail aside{display:none}
+  .mail aside{grid-template-columns:1fr 1fr; border-right:0; border-bottom:.5px solid var(--sep); padding:10px}
   .points{grid-template-columns:1fr}
   .wgrid{grid-template-columns:1fr 1fr}
   .settings{grid-template-columns:1fr}
@@ -300,6 +304,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cursor{animation:none}
+  .mail article{animation:none}
   .btn,.cell,.g-bar,.fill,.dock a{transition:none}
 }
 
@@ -559,16 +564,17 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
   <section class="sec" id="work">
     <div class="sec-h">
       <div class="k">Experience</div>
-      <h2>Built as the only intern. Still in use.</h2>
+      <h2>Built to be used, not just demoed.</h2>
+      <p>Press a company to see what I did there.</p>
     </div>
     <div class="window">
-      <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t">Barclays — Technology Summer Intern</div></div>
+      <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t" id="job-title">Barclays — Technology Summer Intern</div></div>
       <div class="mail">
-        <aside aria-hidden="true">
-          <div class="on"><b>Barclays</b><span>Jun – Jul 2025 · Pune</span></div>
-          <div><b>Anna University (MIT)</b><span>B.Tech IT · 2022 – 2026</span></div>
+        <aside role="tablist" aria-label="Experience">
+          <button type="button" role="tab" id="jt-barclays" aria-controls="job-barclays" aria-selected="true" data-title="Barclays — Technology Summer Intern"><b>Barclays</b><span>Jun – Jul 2025 · Pune</span></button>
+          <button type="button" role="tab" id="jt-cdac" aria-controls="job-cdac" aria-selected="false" tabindex="-1" data-title="C-DAC — Project Engineer"><b>C-DAC</b><span>Project Engineer · 2026 – present</span></button>
         </aside>
-        <article>
+        <article id="job-barclays" role="tabpanel" aria-labelledby="jt-barclays">
           <h3>Sprint analytics dashboard</h3>
           <p class="meta">Barclays · Pune, India · June – July 2025</p>
           <p class="big">As the team's only intern, I built a real-time sprint analytics dashboard with React, Node.js and the Jira REST API. The engineering team adopted it as its reporting tool and still uses it.</p>
@@ -576,6 +582,16 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
             <div><b>Reports on autopilot</b><p>Weekly sprint and bug-status reports now come straight from Jira data, replacing manual status reporting.</p></div>
             <div><b>Weekly Focus view</b><p>Sprint progress, open defects and testing status on one screen for engineering leads.</p></div>
             <div><b>Shipped properly</b><p>Delivered in Agile sprints and handed over with documented code at project close.</p></div>
+          </div>
+        </article>
+        <article id="job-cdac" role="tabpanel" aria-labelledby="jt-cdac" hidden>
+          <h3>BOSS OS website</h3>
+          <p class="meta">C-DAC (Centre for Development of Advanced Computing) · Project Engineer · 2026 – present</p>
+          <p class="big">At C-DAC I rebuilt the website for BOSS OS (Bharat Operating System Solutions), India's own Linux distribution, replacing the old site. The new site is now in testing ahead of its launch.</p>
+          <div class="points">
+            <div><b>A full rebuild</b><p>A new website for BOSS OS, replacing the one that was there before.</p></div>
+            <div><b>In testing</b><p>The new site is being tested now and will go live in place of the old one.</p></div>
+            <div><b>Public-facing</b><p>The official home of a national open-source operating system.</p></div>
           </div>
         </article>
       </div>
@@ -897,6 +913,22 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
   window.addEventListener('scroll',active,{passive:true}); active();
 })();
 
+/* experience: press a company to see that job */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.mail aside [role="tab"]')), title=document.getElementById('job-title');
+  function show(i,focus){
+    tabs.forEach(function(t,j){ var on=i===j; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on; });
+    title.textContent=tabs[i].dataset.title; if(focus) tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault(); show((i+1)%tabs.length,true);}
+      if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault(); show((i+tabs.length-1)%tabs.length,true);}
+    });
+  });
+})();
+
 /* PayLedger: demo tabs */
 (function(){
   var tabs=[document.getElementById('pd-race'),document.getElementById('pd-retry')];
@@ -1197,8 +1229,8 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
   var mono=document.querySelector('.menubar .mono'), label=document.getElementById('proj-name');
   var projs=[].slice.call(document.querySelectorAll('.proj'));
   function upd(){
-    var y=window.scrollY+window.innerHeight*.4, cur=null;
-    projs.forEach(function(p){ if(p.offsetTop<=y && p.offsetTop+p.offsetHeight>y) cur=p; });
+    var y=window.innerHeight*.4, cur=null;
+    projs.forEach(function(p){ var r=p.getBoundingClientRect(); if(r.top<=y && r.bottom>y) cur=p; });
     mono.style.background=cur?cur.dataset.color:'';
     label.textContent=cur?'— '+cur.dataset.name:'';
   }
