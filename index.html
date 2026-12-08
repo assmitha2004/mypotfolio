@@ -6,11 +6,11 @@
 <title>Asmitha A G</title>
 <meta name="description" content="Asmitha A G, full-stack engineer from Chennai. React, Node.js and SQL. Former Barclays technology intern.">
 <meta property="og:title" content="Asmitha A G, full-stack engineer">
-<meta property="og:description" content="React, Node.js and SQL engineer from Chennai. Projects: PayLedger, Smart Scheduling, Kural RAG.">
+<meta property="og:description" content="React, Node.js and SQL engineer from Chennai. Projects: PayLedger, Kural RAG, Voice Khata.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A84FF'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EAG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Sans:wght@400;500&family=Noto+Serif+Tamil:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* Single light theme by choice: clean white, Apple-style. Layout idea: the portfolio as a calm macOS desktop. A frosted menu bar on top,
    a dock to move between sections, and every section is a window or a widget.
@@ -302,6 +302,190 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
   .cursor{animation:none}
   .btn,.cell,.g-bar,.fill,.dock a{transition:none}
 }
+
+/* ---------- projects: each one is shown in its own app's design ----------
+   As you scroll into a project, the whole band takes on that app's real
+   palette, fonts and components (copied from each repo's own stylesheet),
+   so reading about it feels like being inside it. */
+.jump .ip{font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; background:#fff4e0; color:#8a5300; margin-left:2px}
+.proj{position:relative; padding:clamp(28px,4vw,48px) 0 clamp(40px,5vw,64px); scroll-margin-top:34px; isolation:isolate}
+.proj::before{content:""; position:absolute; inset:0 calc(50% - 50vw); background:var(--pbg); z-index:-1}
+.proj + .proj{margin-top:0}
+.appbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-bottom:16px; margin-bottom:clamp(22px,3vw,34px); border-bottom:1px solid var(--sep)}
+.appbar .url{margin-left:auto; display:inline-flex; align-items:center; gap:8px; font:500 12.5px var(--mono); color:var(--muted); padding:6px 12px; border-radius:999px; background:var(--win); box-shadow:0 0 0 1px var(--sep); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.appbar .url::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--live,#28C840); flex:none}
+.pgrid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px); align-items:start}
+.story h3{font-size:clamp(34px,4.4vw,54px); line-height:1; margin-top:4px}
+.story .kind{color:var(--muted); font-size:17px; margin-top:10px}
+.story ul{margin:22px 0 0; padding:0; list-style:none; display:grid; gap:12px}
+.story li{position:relative; padding-left:22px; font-size:15.5px; line-height:1.55}
+.story li::before{content:""; position:absolute; left:2px; top:.6em; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+.story code{font:500 .86em var(--mono); background:var(--win-2); padding:1px 6px; border-radius:6px}
+.story .buttons{margin-top:24px}
+.story .btn{height:42px; font-size:14.5px; padding:0 18px}
+.story .btn.blue{background:var(--accent)}
+.what{background:color-mix(in srgb, var(--accent) 7%, var(--win))}
+.stage{position:sticky; top:52px}
+
+/* ===== PayLedger: forest + lime fintech, Manrope (from Digital_wallet/web/src/styles.css) ===== */
+.th-pay{--pbg:#f4f1ea; --win:#fffdf8; --win-2:#efebe1; --text:#0f1f1c; --muted:#4a5b57; --sep:#e2ddd1; --accent:#123b34; --green:#187a4a; --red:#b4402a; --mono:"JetBrains Mono", ui-monospace, monospace; font-family:"Manrope", system-ui, sans-serif; color:var(--text)}
+.th-pay h3,.th-pay h4{font-family:"Manrope", system-ui, sans-serif; font-weight:800; letter-spacing:-.035em}
+.pl-brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:-.01em}
+.pl-mark{display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:#123b34; color:#d9f99d; font-weight:800}
+.pl-eyebrow{text-transform:uppercase; letter-spacing:.12em; font-size:11.5px; font-weight:700; color:var(--green)}
+.th-pay .btn{border-radius:10px}
+.th-pay .btn.plain{background:#fff; box-shadow:0 0 0 1px var(--sep)}
+.pl-card{background:var(--win); border:1px solid var(--sep); border-radius:16px; overflow:hidden; box-shadow:0 18px 50px -24px rgba(18,59,52,.35)}
+.pl-bal{background:#123b34; color:#f3f7f2; padding:22px 24px; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap}
+.pl-bal .pl-eyebrow{color:#d9f99d}
+.pl-bal .amt{font:800 clamp(30px,4vw,40px)/1.05 "Manrope", sans-serif; letter-spacing:-.03em; margin-top:6px; font-variant-numeric:tabular-nums}
+.pl-check{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.08); padding:9px 13px; border-radius:12px; font-size:13px}
+.pl-check span{color:#b9cdc7; display:block; font-size:12px}
+.pl-check .dot{width:10px; height:10px; border-radius:50%; background:#d9f99d; box-shadow:0 0 0 4px rgba(217,249,157,.2); flex:none; transition:background .3s}
+.pl-check.bad .dot{background:#ff8a7a; box-shadow:0 0 0 4px rgba(255,138,122,.2)}
+.pl-body{padding:20px 24px 24px}
+.th-pay .switch{background:#efebe1; border-radius:10px; padding:4px}
+.th-pay .switch button{color:var(--muted); font-family:"Manrope", sans-serif; font-weight:700}
+.th-pay .switch button[aria-pressed="true"]{background:#fff; color:var(--text); box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.th-pay .cell.ok{background:#123b34; box-shadow:inset 0 0 0 3px #d9f99d}
+.th-pay .mini{border-radius:10px; font-family:"Manrope", sans-serif; font-weight:700}
+
+/* ===== Kural RAG: editorial paper, Spectral + Noto Serif Tamil, rust accent (from kural-rag/app/globals.css) ===== */
+.th-kural{--pbg:#f8f6f2; --win:#fdfcfa; --win-2:#f2efe9; --text:#1b1a18; --muted:#78736b; --sep:rgba(27,26,24,.11); --accent:#9e3f24; --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-family:"Instrument Sans", "Helvetica Neue", Helvetica, sans-serif; color:var(--text)}
+.th-kural ::selection{background:rgba(158,63,36,.16)}
+.th-kural h3,.th-kural h4{font-family:"Spectral", Georgia, serif; font-weight:400; letter-spacing:-.02em}
+.th-kural .story h3{font-size:clamp(40px,5vw,62px); font-weight:300}
+.th-kural .story .kind{font-family:"Spectral", Georgia, serif; font-style:italic; font-size:19px; color:#4a4741}
+.th-kural .story li{font-family:"Spectral", Georgia, serif; font-size:17px; color:#4a4741}
+.th-kural .story li::before{width:14px; height:1px; top:.85em; border-radius:0; left:0}
+.th-kural .what{border-radius:2px; background:transparent; box-shadow:none; border-left:2px solid var(--accent); padding:4px 0 4px 18px}
+.th-kural .what b{font-size:11px; letter-spacing:.13em; text-transform:uppercase}
+.th-kural .what p{font-family:"Spectral", Georgia, serif; font-size:18px; line-height:1.6; color:#4a4741}
+.th-kural .tags span{border-radius:2px; background:transparent; box-shadow:inset 0 0 0 1px var(--sep); font:500 11.5px var(--mono); color:#78736b}
+.th-kural .btn{border-radius:2px; height:40px}
+.th-kural .btn.plain{background:transparent; box-shadow:inset 0 0 0 1px rgba(27,26,24,.2)}
+.kr-mast{display:flex; align-items:center; gap:10px 24px; flex-wrap:wrap; width:100%}
+.kr-mark{display:flex; align-items:center; gap:10px}
+.kr-mark .ta{font:500 20px/1 "Noto Serif Tamil", serif}
+.kr-mark .div{width:1px; height:15px; background:rgba(27,26,24,.2)}
+.kr-mark .en{font-weight:500; font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#4a4741}
+.kr-nav{display:flex; gap:4px; margin-left:auto; align-items:center; font-size:13.5px; color:#4a4741}
+.kr-nav span{padding:6px 10px 7px; position:relative}
+.kr-nav span.on{color:var(--accent)}
+.kr-nav span.on::after{content:""; position:absolute; left:10px; right:10px; bottom:2px; height:1px; background:var(--accent)}
+.kr-nav .count{margin-left:10px; padding-left:14px; border-left:1px solid var(--sep); font:400 11px var(--mono); color:#a8a29a}
+.th-kural .appbar .url{border-radius:2px}
+.kr-epi{margin:26px 0 0; padding:22px 0 0; border-top:1px solid var(--sep)}
+.kr-epi p{font:400 21px/2 "Noto Serif Tamil", serif}
+.kr-epi small{display:block; font:400 11px var(--mono); color:#a8a29a; margin-top:6px; letter-spacing:.02em}
+.kr-panel{background:var(--win); border-block:1px solid var(--sep); padding:clamp(18px,3vw,30px) clamp(16px,3vw,28px)}
+.kr-panel .sub{font-family:"Spectral", Georgia, serif; font-size:16px}
+.th-kural .search input{border-radius:2px; height:46px; font:400 18px "Spectral", Georgia, serif; background:var(--pbg); box-shadow:none; border-bottom:1px solid rgba(27,26,24,.2)}
+.th-kural .search input:focus{box-shadow:none; border-bottom-color:var(--accent)}
+.th-kural .search .mini{border-radius:2px; height:46px; background:var(--accent)}
+.th-kural .chips button{border-radius:2px; background:transparent; font:400 12.5px "Instrument Sans", sans-serif; color:#4a4741}
+.th-kural .chips button:hover{box-shadow:0 0 0 1px var(--accent); color:var(--accent)}
+.th-kural .results{gap:1px; background:var(--sep); border-block:1px solid var(--sep); padding:0; margin-top:18px}
+.th-kural .hit{border-radius:0; box-shadow:none; padding:18px 4px; background:var(--win)}
+.th-kural .hit .top{font:400 11px var(--mono); color:#a8a29a}
+.th-kural .hit .ta{font:400 17px/1.95 "Noto Serif Tamil", serif}
+.th-kural .hit .en{font:400 15.5px/1.55 "Spectral", Georgia, serif; color:#4a4741}
+.th-kural .hit .why span{border-radius:2px; background:rgba(158,63,36,.09); font:400 11px var(--mono)}
+.th-kural .hit .why span.m{background:rgba(27,26,24,.055); color:#4a4741}
+.th-kural .hit .bar{height:1px}
+
+/* ===== Voice Khata: shop notebook phone app, deep green, credit red / payment green (from voice-khata/public/style.css) ===== */
+.th-khata{--pbg:#ecebe5; --win:#ffffff; --win-2:#f6f5f1; --text:#1b1b18; --muted:#64625b; --sep:#e3e1da; --accent:#0f5132; --credit:#b42318; --credit-bg:#fdecea; --payment:#0f7b3f; --payment-bg:#e7f6ec; --warn:#8a5300; --warn-bg:#fff4e0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif; color:var(--text)}
+.th-khata h3{font-weight:800; letter-spacing:-.035em}
+.th-khata .btn{border-radius:12px}
+.th-khata .btn.plain{background:#fff; box-shadow:0 0 0 1px var(--sep)}
+.vk-brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px}
+.vk-mark{width:32px; height:32px; border-radius:10px; background:#0f5132; color:#fff; display:grid; place-items:center; font:700 15px "Noto Sans Tamil", sans-serif}
+.badge-ip{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; background:var(--warn-bg); color:var(--warn); vertical-align:middle}
+.badge-ip::before{content:""; width:7px; height:7px; border-radius:50%; background:#f59e0b; animation:ipblink 1.6s ease-in-out infinite}
+@keyframes ipblink{50%{opacity:.25}}
+.th-khata .appbar .url{--live:#f59e0b}
+.vk-say{margin-top:20px}
+.vk-say b{display:block; font-size:13px; color:var(--muted); font-weight:600; margin-bottom:8px}
+.vk-say .chips button{background:#fff; font-size:13.5px; padding:7px 12px; font-weight:500}
+.vk-say .chips button:hover{box-shadow:0 0 0 2px #0f5132}
+.phone{width:min(100%,380px); margin:0 auto; border-radius:40px; padding:12px; background:#1b1b18; box-shadow:0 40px 80px -40px rgba(15,81,50,.55), 0 0 0 1px rgba(0,0,0,.2)}
+.screen{position:relative; height:560px; border-radius:30px; overflow:hidden; background:#f6f5f1; display:flex; flex-direction:column; font-size:15.5px}
+.vk-notch{height:26px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; font:600 12px system-ui; color:#1b1b18}
+.vk-top{display:flex; align-items:center; gap:8px; padding:6px 16px 8px}
+.vk-top h5{margin:0; font-size:17px; flex:1}
+.vk-chipbtn{border:1px solid var(--sep); background:#fff; border-radius:999px; padding:5px 12px; font-size:13px}
+.vk-scroll{flex:1; overflow:auto; padding:0 14px 150px}
+.vk-sum{background:#0f5132; color:#fff; border-radius:14px; padding:14px 16px; margin:2px 0 12px}
+.vk-sum .l{opacity:.85; font-size:13px}
+.vk-sum .b{font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; transition:transform .25s}
+.vk-sum .b.bump{transform:scale(1.06)}
+.vk-h{font-size:13.5px; color:var(--muted); font-weight:600; margin:14px 2px 6px}
+.vk-list{list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--sep); border-radius:14px; overflow:hidden}
+.vk-list li{display:flex; align-items:center; gap:10px; padding:11px 14px; min-height:52px}
+.vk-list li + li{border-top:1px solid var(--sep)}
+.vk-list .nm{flex:1; font-weight:600; min-width:0}
+.vk-list .nm small{display:block; color:var(--muted); font-weight:400; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vk-amt{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+.vk-amt.due{color:var(--credit)} .vk-amt.paid{color:var(--payment)} .vk-amt.zero{color:var(--muted); font-weight:500}
+.vk-list li.flash{animation:vkflash 1.4s ease}
+@keyframes vkflash{0%{background:#e7f6ec}100%{background:#fff}}
+.vk-dock{position:absolute; left:0; right:0; bottom:0; padding:28px 14px 14px; background:linear-gradient(transparent, #f6f5f1 30%); display:flex; flex-direction:column; align-items:center; gap:6px}
+.vk-mic{width:72px; height:72px; border-radius:50%; border:0; background:#0f5132; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.18); cursor:pointer; display:grid; place-items:center}
+.vk-mic svg{width:30px; height:30px}
+.vk-mic.on{background:#b42318; animation:vkpulse 1.1s ease-in-out infinite}
+@keyframes vkpulse{50%{transform:scale(1.08)}}
+.vk-live{color:var(--muted); font-size:13.5px; min-height:1.3em; text-align:center}
+.vk-live b{color:var(--text); font-weight:600}
+.vk-type{display:flex; gap:6px; width:100%}
+.vk-type input{flex:1; min-width:0; height:40px; border:1px solid var(--sep); border-radius:12px; padding:0 12px; background:#fff; font:inherit; font-size:14px}
+.vk-type button{height:40px; border-radius:12px; border:1px solid var(--sep); background:#fff; padding:0 12px; font-weight:600; cursor:pointer}
+.vk-back{position:absolute; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:flex-end; opacity:0; pointer-events:none; transition:opacity .2s; z-index:5}
+.vk-back.open{opacity:1; pointer-events:auto}
+.vk-sheet{background:#fff; width:100%; border-radius:20px 20px 0 0; padding:16px 16px 18px; transform:translateY(100%); transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.vk-back.open .vk-sheet{transform:none}
+.vk-heard{color:var(--muted); font-size:13px; margin-bottom:8px}
+.vk-field{margin:10px 0}
+.vk-field > span{display:block; font-size:12.5px; color:var(--muted); font-weight:600; margin-bottom:5px}
+.vk-chosen{font-size:19px; font-weight:700}
+.vk-seg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.vk-seg div{min-height:52px; border-radius:12px; border:2px solid var(--sep); background:#f6f5f1; font-weight:700; line-height:1.15; display:grid; place-content:center; text-align:center; font-size:14.5px}
+.vk-seg small{display:block; font-weight:400; font-size:11.5px; color:var(--muted)}
+.vk-seg .credit.sel{border-color:var(--credit); background:var(--credit-bg); color:var(--credit)}
+.vk-seg .payment.sel{border-color:var(--payment); background:var(--payment-bg); color:var(--payment)}
+.vk-money{font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; background:#f6f5f1; border:1px solid var(--sep); border-radius:12px; padding:6px 14px}
+.vk-note{font-size:12px; color:var(--muted); margin-top:4px}
+.vk-acts{display:flex; gap:8px; margin-top:14px}
+.vk-acts button{flex:1; min-height:48px; border-radius:12px; border:1px solid var(--sep); background:#fff; font-weight:600; cursor:pointer; font-size:15px}
+.vk-acts .primary{background:#0f5132; color:#fff; border-color:#0f5132}
+.vk-ans{font-size:16px; line-height:1.5}
+.vk-ans .big{font-size:24px; font-weight:700; color:var(--credit); margin:2px 0 8px}
+.vk-ans ul{margin:8px 0 0; padding:0; list-style:none; border:1px solid var(--sep); border-radius:12px; overflow:hidden}
+.vk-ans li{display:flex; justify-content:space-between; padding:9px 12px; font-size:14px}
+.vk-ans li + li{border-top:1px solid var(--sep)}
+.vk-ta{font-family:"Noto Sans Tamil", system-ui, sans-serif; font-size:14px; color:var(--muted); margin-top:8px; line-height:1.7}
+.vk-toast{position:absolute; left:50%; top:70px; transform:translate(-50%,-10px); background:#1b1b18; color:#fff; padding:8px 14px; border-radius:999px; font-size:13.5px; opacity:0; transition:opacity .2s, transform .2s; pointer-events:none; white-space:nowrap; z-index:6}
+.vk-toast.show{opacity:1; transform:translate(-50%,0)}
+.vk-cap{text-align:center; color:var(--muted); font-size:13px; margin-top:14px}
+
+/* menu bar follows the project you are in */
+.menubar .mono{transition:background .3s}
+.menubar .proj-name{color:var(--muted); font-weight:500; transition:opacity .2s}
+
+@media (max-width:960px){
+  .pgrid{grid-template-columns:1fr}
+  .stage{position:static}
+  .appbar .url{margin-left:0}
+  .kr-nav{margin-left:0}
+}
+@media (max-width:640px){
+  .screen{height:560px}
+  .menubar .proj-name{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .vk-mic.on,.badge-ip::before{animation:none}
+  .vk-sheet,.vk-back,.vk-sum .b{transition:none}
+}
 </style>
 </head>
 <body>
@@ -311,7 +495,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
 <header class="menubar glass">
   <div class="left">
     <span class="mono" aria-hidden="true">AG</span>
-    <span class="app">Asmitha A G</span>
+    <span class="app">Asmitha A G <span class="proj-name" id="proj-name"></span></span>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
@@ -344,13 +528,13 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
     <div class="desk">
       <div class="window term">
         <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t">asmitha — zsh — 80×24</div></div>
-        <div class="body" role="img" aria-label="Terminal showing test results: 43 PayLedger tests and 135 Smart Scheduling tests passing">
+        <div class="body" role="img" aria-label="Terminal: 43 PayLedger tests passing, and Voice Khata turning speech into a ledger entry">
 <span class="p">~ %</span> whoami<br>
 <span class="dim">asmitha · full-stack engineer · chennai</span><br>
 <span class="p">~ %</span> npm test --prefix payledger<br>
 <span class="ok">✓ 43 passed</span> <span class="dim">against real MySQL · CI green</span><br>
-<span class="p">~ %</span> npm test --prefix smart-scheduling<br>
-<span class="ok">✓ 135 passed</span> <span class="dim">vitest · supertest · pytest</span><br>
+<span class="p">~ %</span> npm run parse -- "Ravi anna ku 250 arisi"<br>
+<span class="ok">draft: credit ₹250 · Ravi anna · rice</span> <span class="dim">voice-khata (wip)</span><br>
 <span class="p">~ %</span> ./transfer --concurrent 50 --amount 10<br>
 <span class="y">accepted 10/50 · ledger balanced</span><br>
 <span class="p">~ %</span> <span class="cursor" aria-hidden="true"></span>
@@ -399,26 +583,30 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
   </section>
 
   <!-- projects -->
-  <section class="sec" id="projects">
+  <section class="sec" id="projects" style="padding-bottom:0">
     <div class="sec-h">
       <div class="k">Projects</div>
-      <h2>Three live apps. Here's what each one does.</h2>
-      <p>Each window has a small working demo. Click around, they run right here in the page.</p>
+      <h2>Step inside each app.</h2>
+      <p>Each project below is shown in its own app's colours, fonts and screens, with a small working demo you can try right here.</p>
     </div>
     <div class="jump">
-      <a href="#p-pay"><i style="background:#0071E3">₹</i>PayLedger</a>
-      <a href="#p-sch"><i style="background:#5E5CE6">▦</i>Smart Scheduling</a>
-      <a href="#p-rag"><i style="background:#FF375F">அ</i>Kural RAG</a>
+      <a href="#p-pay"><i style="background:#123b34;color:#d9f99d">₹</i>PayLedger</a>
+      <a href="#p-rag"><i style="background:#9e3f24">அ</i>Kural RAG</a>
+      <a href="#p-vk"><i style="background:#0f5132">க</i>Voice Khata <span class="ip">In progress</span></a>
     </div>
 
-    <!-- PayLedger -->
-    <article class="window pwin" id="p-pay">
-      <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t">PayLedger — digital wallet</div></div>
-      <div class="pbody">
-        <div class="pinfo">
-          <h3>PayLedger</h3>
-          <p class="kind">Digital wallet and payments platform</p>
-          <div class="what"><b>What it does</b><p>A digital wallet. You sign up, add money and send it to other people, with daily limits and a full history. Every rupee is recorded twice, once leaving and once arriving, so the books always balance, even when many payments hit the same wallet at the same moment.</p></div>
+    <!-- PayLedger, in PayLedger's own design -->
+    <article class="proj th-pay" id="p-pay" data-name="PayLedger" data-color="#123b34">
+      <div class="appbar">
+        <div class="pl-brand"><span class="pl-mark">₹</span> PayLedger</div>
+        <span class="url">digital-wallet-coral-theta.vercel.app</span>
+      </div>
+      <div class="pgrid">
+        <div class="story">
+          <div class="pl-eyebrow">Digital wallet · payments</div>
+          <h3>Money that always adds up.</h3>
+          <p class="kind">A digital wallet and payments platform.</p>
+          <div class="what"><b>What it does</b><p>You sign up, add money and send it to other people, with daily limits and a full history. Every rupee is recorded twice, once leaving and once arriving, so the books always balance, even when many payments hit the same wallet at the same moment.</p></div>
           <ul>
             <li><code>SELECT FOR UPDATE</code> row locks stop double-spending: 50 simultaneous ₹10 transfers from ₹100, exactly 10 accepted.</li>
             <li>Wallets are locked in a fixed id order: 0 deadlocks in 100 opposing transfers, down from 50.</li>
@@ -431,114 +619,148 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
             <a class="btn plain" href="https://github.com/assmitha2004/Digital_wallet">View code</a>
           </div>
         </div>
-        <div class="toy">
-          <div class="switch tabs2" role="tablist" aria-label="PayLedger demos">
-            <button role="tab" id="pd-race" aria-selected="true" aria-pressed="true">Race test</button>
-            <button role="tab" id="pd-retry" aria-selected="false" aria-pressed="false">Retry safety</button>
-          </div>
-          <div id="pv-race">
-            <h4 style="margin-top:18px">50 payments at the same instant</h4>
-            <p class="sub">A wallet holds ₹100. Fifty ₹10 transfers arrive together. Each dot is one request.</p>
-            <div class="switch" role="group" aria-label="Transfer code">
-              <button id="b-nolock" type="button" aria-pressed="false">No locks</button>
-              <button id="b-lock" type="button" aria-pressed="true">With row locks</button>
+        <div class="stage">
+          <div class="pl-card">
+            <div class="pl-bal">
+              <div><div class="pl-eyebrow">Wallet balance</div><div class="amt" id="pl-amt">₹100.00</div></div>
+              <div class="pl-check" id="pl-check"><i class="dot"></i><div><b id="pl-check-t">Ledger balanced</b><span>debits = credits</span></div></div>
             </div>
-            <div class="grid50" id="grid50" aria-hidden="true"></div>
-            <div class="stats" aria-live="polite">
-              <div><small>Accepted</small><strong id="r-acc">10/50</strong></div>
-              <div><small>From nothing</small><strong id="r-cr">₹0</strong></div>
-              <div><small>Ledger</small><strong id="r-le">OK</strong></div>
+            <div class="pl-body">
+              <div class="switch tabs2" role="tablist" aria-label="PayLedger demos">
+                <button role="tab" id="pd-race" aria-selected="true" aria-pressed="true">Race test</button>
+                <button role="tab" id="pd-retry" aria-selected="false" aria-pressed="false">Retry safety</button>
+              </div>
+              <div id="pv-race">
+                <h4 style="margin-top:18px">50 payments at the same instant</h4>
+                <p class="sub" style="color:var(--muted);font-size:14.5px;margin-top:6px">The wallet holds ₹100. Fifty ₹10 transfers arrive together. Each dot is one request.</p>
+                <div class="switch" role="group" aria-label="Transfer code">
+                  <button id="b-nolock" type="button" aria-pressed="false">No locks</button>
+                  <button id="b-lock" type="button" aria-pressed="true">With row locks</button>
+                </div>
+                <div class="grid50" id="grid50" aria-hidden="true"></div>
+                <div class="stats" aria-live="polite">
+                  <div><small>Accepted</small><strong id="r-acc">10/50</strong></div>
+                  <div><small>From nothing</small><strong id="r-cr">₹0</strong></div>
+                  <div><small>Ledger</small><strong id="r-le">OK</strong></div>
+                </div>
+                <p class="verdict" id="verdict" style="color:var(--green)">With locks, exactly 10 transfers go through and the wallet ends at ₹0.</p>
+              </div>
+              <div id="pv-retry" hidden>
+                <h4 style="margin-top:18px">The network drops. You tap Pay again.</h4>
+                <p class="sub" style="color:var(--muted);font-size:14.5px;margin-top:6px">Your phone never got the reply, so it retries the same payment. Does Ravi get paid twice?</p>
+                <div class="switch" role="group" aria-label="Idempotency">
+                  <button id="k-off" type="button" aria-pressed="false">No idempotency key</button>
+                  <button id="k-on" type="button" aria-pressed="true">With idempotency key</button>
+                </div>
+                <div class="wallet">
+                  <div><small>Your balance</small><strong id="w-bal">₹100</strong></div>
+                  <div><small>Ravi received</small><strong id="w-ravi">₹0</strong></div>
+                </div>
+                <div class="row-btns">
+                  <button class="mini" type="button" id="w-pay">Pay Ravi ₹10</button>
+                  <button class="mini ghost" type="button" id="w-retry" disabled>Retry same payment</button>
+                  <button class="mini ghost" type="button" id="w-reset">Reset</button>
+                </div>
+                <ol class="log" id="w-log" aria-live="polite"></ol>
+              </div>
             </div>
-            <p class="verdict" id="verdict" style="color:var(--green)">With locks, exactly 10 transfers go through and the wallet ends at ₹0.</p>
-          </div>
-          <div id="pv-retry" hidden>
-            <h4 style="margin-top:18px">The network drops. You tap Pay again.</h4>
-            <p class="sub">Your phone never got the reply, so it retries the same payment. Does Ravi get paid twice?</p>
-            <div class="switch" role="group" aria-label="Idempotency">
-              <button id="k-off" type="button" aria-pressed="false">No idempotency key</button>
-              <button id="k-on" type="button" aria-pressed="true">With idempotency key</button>
-            </div>
-            <div class="wallet">
-              <div><small>Your balance</small><strong id="w-bal">₹100</strong></div>
-              <div><small>Ravi received</small><strong id="w-ravi">₹0</strong></div>
-            </div>
-            <div class="row-btns">
-              <button class="mini" type="button" id="w-pay">Pay Ravi ₹10</button>
-              <button class="mini ghost" type="button" id="w-retry" disabled>Retry same payment</button>
-              <button class="mini ghost" type="button" id="w-reset">Reset</button>
-            </div>
-            <ol class="log" id="w-log" aria-live="polite"></ol>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- Smart Scheduling -->
-    <article class="window pwin" id="p-sch">
-      <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t">Smart Scheduling — planner</div></div>
-      <div class="pbody">
-        <div class="pinfo">
-          <h3>Smart Scheduling</h3>
-          <p class="kind">Full-stack planning platform</p>
-          <div class="what"><b>What it does</b><p>A planning app for teams. You add tasks, say which ones depend on which, and arrange them on a drag-and-drop calendar or Gantt chart. It works out the earliest the project can finish, highlights the tasks that can't slip, sends reminders, and stops two people booking the same slot.</p></div>
-          <ul>
-            <li>Scheduling engine with cycle detection, topological sort and the Critical Path Method: 1,000 dependent tasks in about 0.6 s.</li>
-            <li>p95 API latency under 27 ms on a versioned Express REST API with JWT and role-based access.</li>
-            <li>No double-booking: optimistic versioning (409 on stale writes) plus a PostgreSQL exclusion constraint.</li>
-            <li>Redis and BullMQ for reminders and deadline-risk checks, pushed live over Socket.IO. 135 tests in CI.</li>
-          </ul>
-          <div class="tags"><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Redis</span><span>BullMQ</span></div>
-          <div class="buttons">
-            <a class="btn blue" href="https://smart-scheduling-jet.vercel.app">Open live app</a>
-            <a class="btn plain" href="https://github.com/assmitha2004/smart-scheduling">View code</a>
-          </div>
+    <!-- Kural RAG, in Kural RAG's own design -->
+    <article class="proj th-kural" id="p-rag" data-name="Kural RAG" data-color="#9e3f24">
+      <div class="appbar">
+        <div class="kr-mast">
+          <div class="kr-mark"><span class="ta" lang="ta">குறள்</span><span class="div" aria-hidden="true"></span><span class="en">Kural RAG</span></div>
+          <div class="kr-nav" aria-hidden="true"><span class="on">Search</span><span>Browse</span><span>Method</span><span class="count">1330 verses</span></div>
         </div>
-        <div class="toy">
-          <h4>Change a task, watch the plan react</h4>
-          <p class="sub">Use − and + to change how many days a task takes. Blue tasks are on the critical path: if they slip, the whole project slips.</p>
-          <div class="gantt" id="gantt"></div>
-          <div class="g-foot">
-            <span>Project length: <b id="g-len">–</b> days</span>
-            <span class="row-btns" style="margin:0">
-              <button class="mini ghost" id="g-cycle" type="button">Add a circular dependency</button>
-              <button class="mini ghost" id="g-reset" type="button">Reset</button>
-            </span>
-          </div>
-          <p class="verdict" id="g-msg" aria-live="polite"></p>
-        </div>
+        <span class="url">kural-rag.vercel.app</span>
       </div>
-    </article>
-
-    <!-- Kural RAG -->
-    <article class="window pwin" id="p-rag">
-      <div class="titlebar"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="t">Kural RAG — semantic search</div></div>
-      <div class="pbody">
-        <div class="pinfo">
-          <h3>Kural RAG</h3>
-          <p class="kind">Multilingual semantic search web app</p>
-          <div class="what"><b>What it does</b><p>A search engine for the Thirukkural. Ask a question in English, Tamil or Thanglish, in your own words, and it finds the most relevant of the 1,330 verses and writes a short answer that cites them, so you can check every claim against the original.</p></div>
+      <div class="pgrid">
+        <div class="story">
+          <h3>Ask the Thirukkural anything.</h3>
+          <p class="kind">A multilingual semantic search web app.</p>
+          <div class="what" style="margin-top:22px"><b>What it does</b><p>A search engine for the Thirukkural. Ask a question in English, Tamil or Thanglish, in your own words, and it finds the most relevant of the 1,330 verses and writes a short answer that cites them, so you can check every claim against the original.</p></div>
           <ul>
             <li>Hybrid search: a hand-written BM25 for exact words plus embeddings for meaning, then a reranker.</li>
             <li>On a 100-question test set, the right verse in the top 5 rose from 44 to 97.</li>
             <li>Two services: a FastAPI service loads the models once, caches results and keeps the API key server-side.</li>
             <li>Every citation in an answer is checked in code before it's shown.</li>
           </ul>
+          <div class="kr-epi" lang="ta"><p>கற்க கசடறக் கற்பவை கற்றபின்<br>நிற்க அதற்குத் தக</p><small>KURAL 391 · LEARN THOROUGHLY, THEN LIVE BY IT</small></div>
           <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Python</span><span>FastAPI</span></div>
           <div class="buttons">
             <a class="btn blue" href="https://kural-rag.vercel.app">Open live app</a>
             <a class="btn plain" href="https://github.com/assmitha2004/kural-rag">View code</a>
           </div>
         </div>
-        <div class="toy">
-          <h4>Ask in English, Tamil or Thanglish</h4>
-          <p class="sub">A tiny version that runs in your browser over 7 verses. The real app searches all 1,330.</p>
-          <form class="search" id="k-form" role="search">
-            <label for="k-q" class="vh">Your question</label>
-            <input id="k-q" type="text" autocomplete="off" value="how should I study?">
-            <button class="mini" type="submit">Search</button>
-          </form>
-          <div class="chips" id="k-chips"></div>
-          <div class="results" id="k-res" aria-live="polite"></div>
+        <div class="stage">
+          <div class="kr-panel">
+            <h4 style="font-size:24px">Ask in English, Tamil or Thanglish</h4>
+            <p class="sub" style="color:var(--muted);margin-top:6px">A tiny version that runs in your browser over 7 verses. The real app searches all 1,330.</p>
+            <form class="search" id="k-form" role="search">
+              <label for="k-q" class="vh">Your question</label>
+              <input id="k-q" type="text" autocomplete="off" value="how should I study?">
+              <button class="mini" type="submit">Search</button>
+            </form>
+            <div class="chips" id="k-chips"></div>
+            <div class="results" id="k-res" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Voice Khata, in Voice Khata's own design -->
+    <article class="proj th-khata" id="p-vk" data-name="Voice Khata" data-color="#0f5132">
+      <div class="appbar">
+        <div class="vk-brand"><span class="vk-mark" aria-hidden="true">க</span> Voice Khata</div>
+        <span class="badge-ip">In progress</span>
+        <span class="url">voice-khata-vsw9.onrender.com</span>
+      </div>
+      <div class="pgrid">
+        <div class="story">
+          <h3>Speak it. It's in the khata.</h3>
+          <p class="kind">A voice-first credit notebook for small shops. <b style="color:var(--warn)">Currently building.</b></p>
+          <div class="what"><b>What it does</b><p>Corner shops still keep credit in a paper notebook. Here the shopkeeper just says <i>"Ravi anna ku 250, arisi"</i> in Tamil, Tanglish or English; the app drafts the entry and one tap saves it. Ask <i>"Ravi anna evlo tharanum?"</i> and it answers what he owes and why. Each customer gets a private link with their balance and a Pay by UPI button.</p></div>
+          <ul>
+            <li>The AI never decides numbers: it only quotes the words it heard, and code turns them into paise and rejects any amount that wasn't said.</li>
+            <li>Money is stored as integer paise in SQLite <code>STRICT</code> tables; entries are append-only (triggers block UPDATE and DELETE), so a mistake is fixed by a visible reversal.</li>
+            <li>Every draft carries an idempotency key: entries saved with no signal wait on the phone and are re-sent without ever saving twice.</li>
+            <li>Runs on a free local model (Gemma via Ollama), with offline rules as a fallback; names match across scripts (ரவி = Ravi).</li>
+          </ul>
+          <div class="tags"><span>Node.js</span><span>TypeScript</span><span>SQLite</span><span>Web Speech API</span><span>Ollama</span><span>PWA</span></div>
+          <div class="vk-say">
+            <b>Try saying (tap one, or use the mic on the phone)</b>
+            <div class="chips" id="vk-chips"></div>
+          </div>
+          <div class="buttons">
+            <a class="btn blue" href="https://voice-khata-vsw9.onrender.com">Open live preview</a>
+            <a class="btn plain" href="https://github.com/assmitha2004/voice-khata">View code</a>
+          </div>
+          <p style="color:var(--muted);font-size:13px;margin-top:10px">Work in progress. The preview runs on a free server, so the first load can take up to a minute.</p>
+        </div>
+        <div class="stage">
+          <div class="phone">
+            <div class="screen" id="vk-screen">
+              <div class="vk-notch" aria-hidden="true"><span>9:41</span><span>●●● 4G</span></div>
+              <div class="vk-top"><h5>Murugan Stores</h5><span class="vk-chipbtn" aria-hidden="true">தமிழ் / EN</span></div>
+              <div class="vk-scroll">
+                <div class="vk-sum"><div class="l">To collect from customers</div><div class="b" id="vk-total">₹0</div></div>
+                <div class="vk-h">Customers</div>
+                <ul class="vk-list" id="vk-list" aria-live="polite"></ul>
+              </div>
+              <div class="vk-toast" id="vk-toast" role="status"></div>
+              <div class="vk-dock">
+                <div class="vk-live" id="vk-live">Tap the mic and speak</div>
+                <button class="vk-mic" id="vk-mic" type="button" aria-label="Speak an entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+                <form class="vk-type" id="vk-form"><label for="vk-in" class="vh">Type an entry</label><input id="vk-in" autocomplete="off" placeholder="or type: Lakshmi akka ku 120 paal"><button type="submit">Go</button></form>
+              </div>
+              <div class="vk-back" id="vk-back"><div class="vk-sheet" id="vk-sheet" role="dialog" aria-label="Draft entry"></div></div>
+            </div>
+          </div>
+          <p class="vk-cap">A simulated shop running in your browser. The real app uses your phone's microphone.</p>
         </div>
       </div>
     </article>
@@ -579,10 +801,10 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
         <div class="v">~300</div>
       </div>
       <div class="widget glass">
-        <div class="k">Testing</div>
-        <h3>Tests in CI</h3>
-        <p>Across PayLedger and Smart Scheduling, all on GitHub Actions.</p>
-        <div class="v">178</div>
+        <div class="k">Building now</div>
+        <h3>Voice Khata</h3>
+        <p>A voice-first credit notebook for small shops. In progress.</p>
+        <div class="v" style="font-size:22px;color:#8a5300">In progress</div>
       </div>
       <div class="widget glass wide">
         <div class="k">Leadership</div>
@@ -696,6 +918,9 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
     rC.textContent=locked?'₹0':'₹440'; rC.style.color=locked?'':'var(--red)';
     rL.textContent=locked?'OK':'Broken'; rL.style.color=locked?'var(--green)':'var(--red)';
     v.style.color=locked?'var(--green)':'var(--red)';
+    document.getElementById('pl-amt').textContent=locked?'₹0.00':'₹90.00';
+    document.getElementById('pl-check').classList.toggle('bad',!locked);
+    document.getElementById('pl-check-t').textContent=locked?'Ledger balanced':'Ledger broken';
     v.textContent=locked?'With locks, exactly 10 transfers go through and the wallet ends at ₹0.'
       :'Every transfer read the same ₹100 before anyone wrote. All 50 succeeded and ₹440 appeared from nothing.';
   }
@@ -750,52 +975,6 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
   draw();
 })();
 
-/* Smart Scheduling: critical path with editable durations */
-(function(){
-  var START=[['Design',3,[]],['API',4,['Design']],['Database',2,['Design']],['Frontend',5,['API']],['Tests',3,['API','Database']],['Launch',1,['Frontend','Tests']]];
-  var tasks, box=document.getElementById('gantt'), len=document.getElementById('g-len'), msg=document.getElementById('g-msg'), rows={};
-  function init(){ tasks=START.map(function(t){return {id:t[0],d:t[1],deps:t[2].slice()};}); }
-  init();
-  tasks.forEach(function(t){
-    var r=document.createElement('div'); r.className='g-row2';
-    r.innerHTML='<span>'+t.id+'</span><div class="g-lane"><div class="g-bar"></div></div><span class="g-ctrl"><button type="button" aria-label="Shorten '+t.id+'">−</button><button type="button" aria-label="Lengthen '+t.id+'">+</button></span>';
-    box.appendChild(r); rows[t.id]=r.querySelector('.g-bar');
-    var bs=r.querySelectorAll('button');
-    bs[0].addEventListener('click',function(){ var x=byId(t.id); x.d=Math.max(1,x.d-1); cpm(); });
-    bs[1].addEventListener('click',function(){ var x=byId(t.id); x.d=Math.min(9,x.d+1); cpm(); });
-  });
-  function byId(id){ return tasks.filter(function(x){return x.id===id;})[0]; }
-  function topo(){ // Kahn's algorithm; returns null on a cycle
-    var indeg={}, out={}, q=[], order=[];
-    tasks.forEach(function(t){indeg[t.id]=t.deps.length; out[t.id]=[];});
-    tasks.forEach(function(t){t.deps.forEach(function(d){out[d].push(t.id);});});
-    tasks.forEach(function(t){ if(!indeg[t.id]) q.push(t.id); });
-    while(q.length){ var n=q.shift(); order.push(n); out[n].forEach(function(m){ if(--indeg[m]===0) q.push(m); }); }
-    return order.length===tasks.length?order:null;
-  }
-  function cpm(){
-    var order=topo();
-    if(!order){ return false; }
-    order.forEach(function(id){ var t=byId(id); t.es=t.deps.reduce(function(m,d){return Math.max(m,byId(d).ef);},0); t.ef=t.es+t.d; });
-    var end=Math.max.apply(null,tasks.map(function(t){return t.ef;}));
-    order.slice().reverse().forEach(function(id){ var t=byId(id);
-      var succ=tasks.filter(function(s){return s.deps.indexOf(id)>=0;});
-      t.lf=succ.length?Math.min.apply(null,succ.map(function(s){return s.ls;})):end; t.ls=t.lf-t.d; });
-    tasks.forEach(function(t){ var b=rows[t.id]; b.style.left=(t.es/end*100)+'%'; b.style.width='calc('+(t.d/end*100)+'% - 2px)'; b.textContent=t.d+'d'; b.className='g-bar'+(t.ls===t.es?' crit':''); });
-    len.textContent=end;
-    var crit=tasks.filter(function(t){return t.ls===t.es;}).map(function(t){return t.id;});
-    msg.style.color='var(--muted)'; msg.textContent='Critical path: '+crit.join(' → ')+'.';
-    return true;
-  }
-  document.getElementById('g-cycle').addEventListener('click',function(){
-    var d=byId('Design'); if(d.deps.indexOf('Launch')<0) d.deps.push('Launch');
-    if(!topo()){ d.deps.splice(d.deps.indexOf('Launch'),1);
-      msg.style.color='var(--red)'; msg.textContent='Rejected: Design → API → Frontend → Launch → Design is a cycle, so no valid schedule exists. The change was not saved.'; }
-  });
-  document.getElementById('g-reset').addEventListener('click',function(){ init(); cpm(); });
-  cpm();
-})();
-
 /* Kural RAG: tiny hybrid search over 7 verses */
 (function(){
   var V=[
@@ -844,11 +1023,11 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 /* skills settings */
 (function(){
   var groups=[
-    {n:'Languages',c:'#0A84FF',i:'{}',d:'What I write in every day.',rows:[['C++','DSA, LeetCode'],['JavaScript','Frontend and Node.js'],['TypeScript','Smart Scheduling, Kural RAG'],['Python','FastAPI, retrieval'],['SQL','MySQL, PostgreSQL']]},
-    {n:'Frontend',c:'#5E5CE6',i:'◧',d:'Interfaces people actually use.',rows:[['React','All three projects, Barclays dashboard'],['Next.js','Kural RAG'],['TanStack Query','Server state'],['Tailwind CSS','Styling'],['Vite','Builds']]},
-    {n:'Backend',c:'#30B0C7',i:'⇄',d:'APIs that stay correct under load.',rows:[['Node.js and Express','PayLedger, Smart Scheduling'],['FastAPI','Kural RAG'],['REST and JWT auth','Versioned APIs, role-based access'],['Socket.IO','Live updates'],['BullMQ and Zod','Jobs and validation']]},
-    {n:'Databases',c:'#FF9F0A',i:'≡',d:'Where correctness lives.',rows:[['PostgreSQL','Exclusion constraints'],['MySQL','Row locks, idempotency'],['Redis','Queues and pub/sub'],['Prisma ORM','Schema and migrations'],['Design','Indexing, transactions, row locking']]},
-    {n:'DevOps & Testing',c:'#34C759',i:'✓',d:'Shipped and verified.',rows:[['GitHub Actions','CI on every push'],['Docker','Local and CI databases'],['Vercel and Linux','Deploys'],['Vitest and Supertest','178 tests across projects'],['Playwright','End-to-end']]},
+    {n:'Languages',c:'#0A84FF',i:'{}',d:'What I write in every day.',rows:[['C++','DSA, LeetCode'],['JavaScript','Frontend and Node.js'],['TypeScript','Kural RAG, Voice Khata'],['Python','FastAPI, retrieval'],['SQL','MySQL, PostgreSQL']]},
+    {n:'Frontend',c:'#5E5CE6',i:'◧',d:'Interfaces people actually use.',rows:[['React','PayLedger, Barclays dashboard'],['Next.js','Kural RAG'],['Web Speech API and PWA','Voice Khata'],['Tailwind CSS','Styling'],['Vite','Builds']]},
+    {n:'Backend',c:'#30B0C7',i:'⇄',d:'APIs that stay correct under load.',rows:[['Node.js and Express','PayLedger, Voice Khata'],['FastAPI','Kural RAG'],['REST and JWT auth','Versioned APIs, role-based access'],['Zod','Validation'],['Local LLMs (Ollama)','Voice Khata']]},
+    {n:'Databases',c:'#FF9F0A',i:'≡',d:'Where correctness lives.',rows:[['MySQL','Row locks, idempotency'],['SQLite','Append-only ledger, STRICT tables'],['PostgreSQL','Relational design'],['Design','Indexing, transactions, row locking']]},
+    {n:'DevOps & Testing',c:'#34C759',i:'✓',d:'Shipped and verified.',rows:[['GitHub Actions','CI on every push'],['Docker','Local and CI databases'],['Vercel and Linux','Deploys'],['Automated tests','Run in CI on every push'],['Playwright','End-to-end']]},
     {n:'Core CS',c:'#8E8E93',i:'∑',d:'The fundamentals underneath.',rows:[['Data structures and algorithms','~300 LeetCode problems'],['OOP','Design'],['DBMS','Transactions and isolation'],['Operating systems','Concurrency'],['Computer networks','HTTP, sockets']]}
   ];
   var tabs=document.getElementById('skill-tabs'), pane=document.getElementById('skill-pane'), btns=[];
@@ -867,7 +1046,7 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
     var g=groups[i];
     pane.setAttribute('aria-labelledby','sk-'+i);
     pane.innerHTML='<h3>'+g.n+'</h3><p>'+g.d+'</p><div class="list">'+g.rows.map(function(r){return '<div><b style="font-weight:500">'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';
-    if(focus) btns[i].focus();
+    if(focus) btns[i].focus({preventScroll:true});
   }
   show(0);
 })();
@@ -879,9 +1058,9 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
     {t:'LinkedIn',s:'linkedin.com/in/asmitha-a-g',h:'https://linkedin.com/in/asmitha-a-g',c:'#0A66C2',i:'in',k:'linkedin connect profile'},
     {t:'GitHub',s:'github.com/assmitha2004',h:'https://github.com/assmitha2004',c:'#24292F',i:'GH',k:'github code repos source'},
     {t:'LeetCode',s:'leetcode.com/u/asmitha_gopichander',h:'https://leetcode.com/u/asmitha_gopichander',c:'#FF9F0A',i:'LC',k:'leetcode dsa problems'},
-    {t:'PayLedger',s:'Live app',h:'https://digital-wallet-coral-theta.vercel.app',c:'#0A84FF',i:'₹',k:'payledger wallet payments project'},
-    {t:'Smart Scheduling',s:'Live app',h:'https://smart-scheduling-jet.vercel.app',c:'#5E5CE6',i:'▦',k:'smart scheduling planner gantt project'},
-    {t:'Kural RAG',s:'Live app',h:'https://kural-rag.vercel.app',c:'#FF375F',i:'அ',k:'kural rag thirukkural search tamil project'}
+    {t:'PayLedger',s:'Live app',h:'https://digital-wallet-coral-theta.vercel.app',c:'#123b34',i:'₹',k:'payledger wallet payments project'},
+    {t:'Voice Khata',s:'In progress · live preview',h:'https://voice-khata-vsw9.onrender.com',c:'#0f5132',i:'க',k:'voice khata ledger credit shop project'},
+    {t:'Kural RAG',s:'Live app',h:'https://kural-rag.vercel.app',c:'#9e3f24',i:'அ',k:'kural rag thirukkural search tamil project'}
   ];
   var input=document.getElementById('spot-in'), out=document.getElementById('results'), sel=0, cur=items;
   function render(){
@@ -903,6 +1082,127 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
     if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'}); input.focus({preventScroll:true}); }
   });
   render();
+})();
+
+/* Voice Khata: a simulated shop in a phone */
+(function(){
+  var ITEMS=[
+    {k:['arisi','rice','அரிசி'],en:'rice',ta:'அரிசி'},
+    {k:['paal','milk','பால்'],en:'milk',ta:'பால்'},
+    {k:['sakkarai','sugar','சர்க்கரை'],en:'sugar',ta:'சர்க்கரை'},
+    {k:['ennai','oil','எண்ணெய்'],en:'oil',ta:'எண்ணெய்'},
+    {k:['paruppu','dal','பருப்பு'],en:'dal',ta:'பருப்பு'}
+  ];
+  var C=[
+    {name:'Ravi anna',ta:'ரவி அண்ணா',keys:['ravi','ரவி'],e:[{t:'c',a:250,i:'rice',w:'Mon'},{t:'c',a:60,i:'milk',w:'Tue'}]},
+    {name:'Selvi akka',ta:'செல்வி அக்கா',keys:['selvi','செல்வி'],e:[{t:'c',a:85,i:'sugar',w:'Tue'}]},
+    {name:'Lakshmi akka',ta:'லட்சுமி அக்கா',keys:['lakshmi','லட்சுமி'],e:[{t:'c',a:500,i:'rice',w:'Sat'},{t:'p',a:500,w:'Mon'}]}
+  ];
+  var SAMPLES=['Ravi anna ku 120 paal','Lakshmi akka 200 kuduthaar','Ravi anna evlo tharanum?','Selvi akka 85 kuduthaar','Murugan ku 150 paruppu'];
+  var list=document.getElementById('vk-list'), total=document.getElementById('vk-total'), live=document.getElementById('vk-live');
+  var mic=document.getElementById('vk-mic'), back=document.getElementById('vk-back'), sheet=document.getElementById('vk-sheet');
+  var form=document.getElementById('vk-form'), input=document.getElementById('vk-in'), toast=document.getElementById('vk-toast');
+  var chips=document.getElementById('vk-chips'), lastSaved=null, sample=0, busy=false;
+  function bal(c){ return c.e.reduce(function(s,x){return s+(x.t==='c'?x.a:-x.a);},0); }
+  function rs(n){ return '₹'+n.toLocaleString('en-IN'); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function itemOf(en){ return ITEMS.filter(function(x){return x.en===en;})[0]; }
+  function draw(flashName){
+    var t=0;
+    list.innerHTML=C.slice().sort(function(a,b){return bal(b)-bal(a);}).map(function(c){
+      var b=bal(c); t+=Math.max(b,0); var last=c.e[c.e.length-1];
+      var sub=last?(last.t==='c'?'Took '+rs(last.a)+(last.i?' · '+last.i:''):'Paid '+rs(last.a))+' · '+last.w:'New customer';
+      return '<li'+(c.name===flashName?' class="flash"':'')+'><span class="nm">'+esc(c.name)+'<small>'+esc(sub)+'</small></span><span class="vk-amt '+(b>0?'due':b<0?'paid':'zero')+'">'+(b>0?rs(b):b<0?rs(-b)+' adv':'Settled')+'</span></li>';
+    }).join('');
+    total.textContent=rs(t); total.classList.add('bump'); setTimeout(function(){total.classList.remove('bump');},250);
+  }
+  function say(m){ toast.textContent=m; toast.classList.add('show'); clearTimeout(say.t); say.t=setTimeout(function(){toast.classList.remove('show');},2200); }
+  function close(){ back.classList.remove('open'); busy=false; }
+  back.addEventListener('click',function(e){ if(e.target===back) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && back.classList.contains('open')) close(); });
+
+  function parse(text){
+    var low=text.toLowerCase(), words=low.replace(/[?!.,]/g,' ').split(/\s+/).filter(Boolean);
+    var isQ=/evlo|evvalo|tharanum|owe|how much|baaki|எவ்வளவு/.test(low);
+    var isPay=/kuduth|kodut|paid|கொடுத்த|vasool/.test(low);
+    var num=null; words.some(function(w){ if(/^\d{1,6}$/.test(w)){num=parseInt(w,10);return true;} return false; });
+    var item=null; ITEMS.some(function(it){ if(it.k.some(function(k){return words.indexOf(k)>=0;})){item=it;return true;} return false; });
+    var cust=null; C.some(function(c){ if(c.keys.some(function(k){return words.indexOf(k)>=0;})){cust=c;return true;} return false; });
+    var stop=['ku','kku','evlo','tharanum','kuduthaar','kuduthaaru','kuduthan','paid','anna','akka','sir','madam'];
+    var nameWords=[]; for(var i=0;i<words.length;i++){ var w=words[i]; if(/^\d/.test(w)||stop.indexOf(w)>=0&&i>0&&w!=='anna'&&w!=='akka') break; if(ITEMS.some(function(it){return it.k.indexOf(w)>=0;})) break; nameWords.push(w); if(nameWords.length===2) break; }
+    var name=nameWords.map(function(w){return w.charAt(0).toUpperCase()+w.slice(1);}).join(' ');
+    return {q:isQ, pay:isPay, amt:num, item:item, cust:cust, name:name};
+  }
+
+  function answer(p,heard){
+    if(!p.cust){ live.innerHTML='No customer called “'+esc(p.name||'that')+'” yet.'; busy=false; return; }
+    var c=p.cust, b=bal(c), open=c.e.filter(function(x){return x.t==='c';}), paid=c.e.filter(function(x){return x.t==='p';}).reduce(function(s,x){return s+x.a;},0);
+    var ta=c.ta+' '+(b>0?rs(b)+' தரணும்.':'கணக்கு முடிஞ்சது.')+' '+open.map(function(x){var it=itemOf(x.i);return (it?it.ta:'')+' '+rs(x.a);}).join(', ')+(paid?'; '+rs(paid)+' கொடுத்தாரு.':'');
+    sheet.innerHTML='<div class="vk-heard">Heard: “'+esc(heard)+'”</div><div class="vk-ans">'+esc(c.name)+(b>0?' has to pay':' owes nothing')+'<div class="big" style="'+(b>0?'':'color:var(--payment)')+'">'+(b>0?rs(b):'Settled ✓')+'</div><ul>'+
+      c.e.map(function(x){return '<li><span>'+(x.t==='c'?'Took '+(x.i||'items'):'Paid')+' · '+x.w+'</span><b class="vk-amt '+(x.t==='c'?'due':'paid')+'">'+(x.t==='c'?'+':'−')+rs(x.a)+'</b></li>';}).join('')+
+      '</ul><div class="vk-ta" lang="ta">🔊 '+esc(ta)+'</div></div><div class="vk-acts"><button type="button" class="primary" id="vk-ok">Done</button></div>';
+    back.classList.add('open'); document.getElementById('vk-ok').focus({preventScroll:true});
+    document.getElementById('vk-ok').addEventListener('click',close);
+    live.textContent='Tap the mic and speak';
+  }
+
+  function draft(p,heard){
+    if(p.amt==null){ live.innerHTML='Didn’t catch an amount. Try <b>“Ravi anna ku 250 arisi”</b>'; busy=false; return; }
+    var isNew=!p.cust, name=p.cust?p.cust.name:(p.name||'New customer');
+    var twice=lastSaved && lastSaved.name===name && lastSaved.amt===p.amt && lastSaved.pay===p.pay;
+    sheet.innerHTML='<div class="vk-heard">Heard: “'+esc(heard)+'”</div>'+
+      '<div class="vk-field"><span>Customer</span><div class="vk-chosen">'+esc(name)+(isNew?' <small style="font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:2px 8px;border-radius:999px">new</small>':'')+'</div>'+(isNew?'<div class="vk-note">The real app also asks for their mobile number, so two people with the same name never get mixed up.</div>':'')+'</div>'+
+      '<div class="vk-field"><div class="vk-seg"><div class="credit'+(p.pay?'':' sel')+'">Credit<small>took goods</small></div><div class="payment'+(p.pay?' sel':'')+'">Payment<small>gave money</small></div></div></div>'+
+      '<div class="vk-field"><span>Amount</span><div class="vk-money">'+rs(p.amt)+'</div><div class="vk-note">Taken from the words “'+p.amt+'”, never guessed by the AI.</div></div>'+
+      (p.item&&!p.pay?'<div class="vk-field"><span>Item</span><div>'+p.item.en+' · <span lang="ta">'+p.item.ta+'</span></div></div>':'')+
+      (twice?'<div class="vk-note" style="background:var(--warn-bg);color:var(--warn);padding:8px 10px;border-radius:10px;font-size:13px">Said twice? The same entry was saved a moment ago.</div>':'')+
+      '<div class="vk-acts"><button type="button" id="vk-cancel">Cancel</button><button type="button" class="primary" id="vk-save">'+(twice?'Save again':'Confirm')+'</button></div>';
+    back.classList.add('open'); document.getElementById('vk-save').focus({preventScroll:true});
+    document.getElementById('vk-cancel').addEventListener('click',function(){ close(); live.textContent='Cancelled. Nothing saved.'; });
+    document.getElementById('vk-save').addEventListener('click',function(){
+      var c=p.cust;
+      if(!c){ c={name:name,ta:name,keys:[name.split(' ')[0].toLowerCase()],e:[]}; C.push(c); }
+      c.e.push(p.pay?{t:'p',a:p.amt,w:'Today'}:{t:'c',a:p.amt,i:p.item?p.item.en:'',w:'Today'});
+      lastSaved={name:name,amt:p.amt,pay:p.pay};
+      close(); draw(name);
+      var b=bal(c);
+      say(p.pay?'Saved ✓ '+name+' paid '+rs(p.amt):'Saved ✓ '+rs(p.amt)+' to '+name+'’s khata');
+      live.innerHTML=esc(name)+' '+(b>0?'now owes <b>'+rs(b)+'</b>':'is <b>fully paid ✓</b>');
+    });
+  }
+
+  function handle(text){
+    text=text.trim(); if(!text||busy) return; busy=true;
+    var p=parse(text);
+    if(p.q) answer(p,text); else draft(p,text);
+  }
+  function listen(text){
+    if(busy) return; busy=true;
+    mic.classList.add('on'); mic.setAttribute('aria-label','Listening');
+    live.innerHTML='Listening…';
+    var words=text.split(' '), n=0, step=(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)?0:260;
+    (function next(){
+      if(n<words.length){ n++; live.innerHTML='<b>'+esc(words.slice(0,n).join(' '))+'</b>'; setTimeout(next,step); }
+      else setTimeout(function(){ mic.classList.remove('on'); mic.setAttribute('aria-label','Speak an entry'); busy=false; handle(text); },step?350:0);
+    })();
+  }
+  mic.addEventListener('click',function(){ listen(SAMPLES[sample%SAMPLES.length]); sample++; });
+  form.addEventListener('submit',function(e){ e.preventDefault(); var v=input.value; input.value=''; handle(v); });
+  SAMPLES.forEach(function(s){ var b=document.createElement('button'); b.type='button'; b.textContent=s; b.addEventListener('click',function(){ listen(s); }); chips.appendChild(b); });
+  draw();
+})();
+
+/* the menu bar follows the project you are reading */
+(function(){
+  var mono=document.querySelector('.menubar .mono'), label=document.getElementById('proj-name');
+  var projs=[].slice.call(document.querySelectorAll('.proj'));
+  function upd(){
+    var y=window.scrollY+window.innerHeight*.4, cur=null;
+    projs.forEach(function(p){ if(p.offsetTop<=y && p.offsetTop+p.offsetHeight>y) cur=p; });
+    mono.style.background=cur?cur.dataset.color:'';
+    label.textContent=cur?'— '+cur.dataset.name:'';
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
 })();
 
 /* copy email */
