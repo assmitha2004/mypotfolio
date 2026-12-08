@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interview Prep · 12-week plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1b18;--muted:#6b6960;--line:#e4e2da;--accent:#0f5132;--accent-soft:#e3f1e8;--warn:#8a5300;--warn-soft:#fff4e0;--done:#9a978d;--r:14px;--font:"Geist",system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#ecebe5;--muted:#9c9a92;--line:#2e2d29;--accent:#6fcf97;--accent-soft:#1d3527;--warn:#f0b35a;--warn-soft:#3a2c14;--done:#6d6b64}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font:600 24px/1.2 var(--font);margin-top:4px}
+.stat .s{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.today{border:2px solid var(--accent)}
+.today h3{margin:0 0 2px;font-size:17px}
+.today .when{color:var(--muted);font-size:13px;margin-bottom:10px}
+.tag{display:inline-block;font:600 11px/1 var(--font);padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:6px;letter-spacing:.03em}
+.tag.past{background:var(--line);color:var(--muted)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;border-top:1px solid var(--line)}
+label.t:first-of-type{border-top:0}
+label.t input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+label.t input:checked{background:var(--accent);border-color:var(--accent)}
+label.t input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+label.t input:checked + span{color:var(--done);text-decoration:line-through}
+code{font:500 13px var(--mono);background:var(--bg);padding:1px 5px;border-radius:5px}
+details.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.week[open]{padding-bottom:8px}
+details.week.current{border:2px solid var(--accent)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 12px var(--mono);color:var(--muted);width:30px;flex:none}
+summary .ttl{flex:1;font-weight:600}
+summary .ttl small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+summary .pct{font:500 12px var(--mono);color:var(--muted)}
+details.week .body{padding:0 18px}
+.ring{width:34px;height:34px;flex:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:500 13.5px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{font:500 13px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer}
+.streak{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.streak i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.streak i.on{background:var(--accent)}
+.streak i.half{background:var(--accent);opacity:.4}
+.streak i.today{outline:2px solid var(--ink);outline-offset:1px}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Asmitha's interview prep</h1>
+  <p class="sub">12 weeks, 9 Dec 2026 → 2 Mar 2027. Tick things off as you go; progress is saved in this browser.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">This week</div><div class="v" id="s-week">–</div><div class="s" id="s-week-s"></div></div>
+    <div class="stat"><div class="k">Overall</div><div class="v" id="s-pct">0%</div><div class="bar"><i id="s-bar" style="width:0"></i></div></div>
+    <div class="stat"><div class="k">Daily streak</div><div class="v" id="s-streak">0</div><div class="s">days with 2 DSA done</div></div>
+  </div>
+
+  <div class="card today" id="today-card">
+    <h3>Today <span class="tag" id="today-tag"></span></h3>
+    <div class="when" id="today-when"></div>
+    <div id="today-list"></div>
+    <div class="streak" id="streak" aria-label="Last 28 days"></div>
+  </div>
+
+  <h2>Week by week</h2>
+  <p class="note">Weekday nights: 2 DSA problems + 45 min on the week's topic. Train commute: re-read notes, say answers in your head. Weekends: 4–5 hours on the week's project or topic. Sunday: redo the DSA problems you couldn't solve.</p>
+  <div id="weeks"></div>
+
+  <h2>Interview questions to practise</h2>
+  <p class="note">Tick a question only when you can answer it out loud in under 2 minutes, without notes.</p>
+  <div class="tabs" role="tablist" id="qtabs"></div>
+  <div class="card" id="qpanel"></div>
+
+  <h2>Final checklist before interviews</h2>
+  <div class="card" id="final"></div>
+
+  <div class="tools">
+    <button type="button" id="export">Export progress</button>
+    <button type="button" id="import">Import progress</button>
+    <input type="file" id="importfile" accept="application/json" hidden>
+  </div>
+  <footer>Progress lives in this browser only. To move it to your phone, use Export here and Import there.</footer>
+</div>
+
+<script>
+const START = '2026-12-09';
+const WEEKS = [
+ {t:'PayLedger: the money flow', tasks:['Draw the transfer flow from memory: validate → idempotency check → lock wallets → ledger rows → commit','Learn double-entry, integer paise and JWT auth','Answer the first 5 PayLedger questions out loud','DSA: arrays, hashing, two pointers']},
+ {t:'PayLedger: concurrency and tests', tasks:['Learn row locks, deadlocks, fixed lock order, idempotency keys','Re-run the 50-transfer test and explain the result','Read 3 of your 43 tests and the GitHub Actions file','Answer all remaining PayLedger questions','DSA: sliding window, prefix sums']},
+ {t:'SQL and transactions', milestone:'Projects + SQL ready', tasks:['Joins, GROUP BY/HAVING, subqueries, window functions','ACID, isolation levels, optimistic vs pessimistic locking','Solve 20 SQL problems','Milestone: explain PayLedger + SQL without notes','DSA: binary search']},
+ {t:'JavaScript', tasks:['Closures, <code>this</code>, hoisting, event loop, promises, async/await','Write debounce, throttle and a <code>Promise.all</code> polyfill','DSA: stacks, monotonic stack, queues']},
+ {t:'TypeScript and Node.js', tasks:['TypeScript: types vs interfaces, generics, narrowing, utility types','Node: event loop, middleware, error handling, REST status codes','Use Redis once in real code (cache a balance) or remove it from the resume','DSA: linked lists']},
+ {t:'React and Barclays', tasks:['Hooks, <code>useEffect</code> dependencies and cleanup, re-renders, keys, Context','Build a debounced search box','Answer all Barclays questions; prepare your C-DAC answer','DSA: trees, traversals']},
+ {t:'Voice Khata', tasks:['LLM basics, JSON output, Zod validation, the amount guardrail','Append-only ledger, offline retries, UPI links','Ship one more feature and check the live demo','DSA: BST, lowest common ancestor']},
+ {t:'Kural RAG', tasks:['BM25, embeddings (LaBSE), cross-encoder reranking, Hit@1 and Hit@5','Write down exactly which part you built','Answer all Kural RAG questions','DSA: heaps, top-K']},
+ {t:'CS fundamentals', tasks:['OS: processes, threads, deadlock, mutex vs semaphore, paging','Networks: TCP vs UDP, HTTPS, DNS, what happens when you type a URL','OOP: four pillars, SOLID; one page of notes per subject','DSA: graphs, BFS, DFS']},
+ {t:'System design basics + low-level design', tasks:['Load balancer, caching, replication, sharding, queues, CAP theorem','Low-level design: parking lot, Splitwise','DSA: topological sort, Dijkstra, union-find']},
+ {t:'High-level design', tasks:['Design a URL shortener and a payment system (use PayLedger)','Decide: keep "System Design" in the headline, or remove it','DSA: dynamic programming (1-D, knapsack)']},
+ {t:'Mock interviews', tasks:['2 DSA mocks and 1 project mock','Polish "tell me about yourself" and HR answers','Run the final checklist below','DSA: dynamic programming (LCS, grids)']}
+];
+const DAILY = ['2 DSA problems (say the time and space complexity out loud)','45 min on this week\'s topic','Commute: revise notes or practise 3 answers in your head'];
+const QUESTIONS = {
+ 'PayLedger':['Walk me through what happens when user A sends ₹100 to user B.','What is a race condition? Show me one that could happen in your app.','Why SELECT FOR UPDATE and not optimistic locking (a version column)? When is optimistic better?','What is a deadlock? How did your fixed lock order prevent it?','The client times out and retries. How do you make sure money moves only once?','Where is the idempotency key stored, and for how long?','What happens if the server crashes after debiting A but before crediting B?','Why integer paise? What about currencies with 3 decimal places?','How do you verify the ledger is correct? (Sum of all entries = 0.)','Explain ACID using your app as the example.','How would you scale this to 1 million users?','How do you secure the JWT secret and passwords?','Show me a test you wrote and explain what it proves.'],
+ 'Voice Khata':['Why did you build this? Who is the user?','LLMs hallucinate. How do you stop it from writing ₹2,500 when the shopkeeper said ₹250?','Why SQLite and not MySQL or PostgreSQL? When would you switch?','How do you handle Tamil, Tanglish and English in the same sentence?','Why can\'t entries be edited? How is a mistake corrected?','What happens if the phone loses internet mid-save?','How would you support 10,000 shops?','What\'s still unfinished, and what\'s your plan for it?'],
+ 'Kural RAG':['What is RAG, and why not just ask the LLM directly?','Why both BM25 and embeddings? Why wasn\'t one enough?','What is a bi-encoder vs a cross-encoder?','How did you build the test set? How do you know an answer is correct?','How do you stop the LLM from citing a verse it didn\'t retrieve?','Why LaBSE and not another embedding model?','Which part was yours, and which part was a teammate\'s?','How would this work for a million documents?'],
+ 'Barclays':['Walk me through the architecture of your dashboard.','How did you authenticate with Jira? Where was the token stored?','Jira returns 50 issues per page. How did you fetch all of them?','What happens if Jira is slow or down?','How did you make it "real-time"?','What metrics did the Weekly Focus view show, and why those?','What would you improve if you built it again?','How did you handle feedback from the engineering leads?'],
+ 'C-DAC':['What exactly did you build, and what did others build?','Why a rebuild instead of fixing the old site?','How did you make it fast and mobile-friendly?','How do non-developers update the content?','What\'s your day-to-day work at C-DAC?'],
+ 'About you':['Tell me about yourself (2 minutes).','Why are you leaving C-DAC after a few months?','Your headline says System Design. Design a simple payment system.','Which project are you proudest of, and why?','What was the hardest bug you fixed?','You\'ve solved 286 LeetCode problems. Which topic is your weakest?']
+};
+const FINAL = ['Explain PayLedger\'s transfer flow from memory, drawn on paper','Answer every PayLedger question in under 2 minutes each','Open every live demo link and check it loads (Render\'s free tier sleeps; open it 5 minutes early)','Know your exact part in Kural RAG','Read through the code of all three projects once more','Practise a 2-minute "tell me about yourself"','Solve 2 DSA problems a day, with complexity stated out loud','Write 20 SQL queries, including window functions','Write one page of notes each for OS, networks and OOP','Do 2 mock interviews: one on DSA, one on your projects'];
+
+const KEY = 'asmitha-prep-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const MS = 864e5;
+const iso = d => d.toISOString().slice(0, 10);
+const startDate = new Date(START + 'T00:00:00');
+const now = new Date(); const todayD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const todayISO = `${todayD.getFullYear()}-${String(todayD.getMonth()+1).padStart(2,'0')}-${String(todayD.getDate()).padStart(2,'0')}`;
+const dayIdx = Math.floor((todayD - startDate) / MS);
+const curWeek = dayIdx < 0 ? -1 : Math.min(Math.floor(dayIdx / 7), 12);
+const fmt = d => d.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+const weekRange = i => { const a = new Date(startDate.getTime() + i * 7 * MS), b = new Date(a.getTime() + 6 * MS); return `${fmt(a)} – ${fmt(b)}`; };
+
+function box(id, html){
+  const l = document.createElement('label'); l.className = 't';
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!state[id];
+  c.addEventListener('change', () => { if (c.checked) state[id] = 1; else delete state[id]; save(); refresh(); });
+  const s = document.createElement('span'); s.innerHTML = html;
+  l.append(c, s); return l;
+}
+const weekIds = i => WEEKS[i].tasks.map((_, j) => `w${i}-${j}`);
+const doneOf = ids => ids.filter(id => state[id]).length;
+function ring(p){ const C = 2 * Math.PI * 13; return `<svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}" transform="rotate(-90 17 17)"/></svg>`; }
+
+// Weeks
+const weeksEl = document.getElementById('weeks');
+WEEKS.forEach((w, i) => {
+  const d = document.createElement('details'); d.className = 'week' + (i === curWeek ? ' current' : '');
+  if (i === curWeek || (curWeek < 0 && i === 0)) d.open = true;
+  const sm = document.createElement('summary'); sm.dataset.i = i; d.append(sm);
+  const b = document.createElement('div'); b.className = 'body';
+  w.tasks.forEach((t, j) => b.append(box(`w${i}-${j}`, t)));
+  d.append(b); weeksEl.append(d);
+});
+
+// Today
+function renderToday(){
+  const list = document.getElementById('today-list'); list.innerHTML = '';
+  const tag = document.getElementById('today-tag'), when = document.getElementById('today-when');
+  if (curWeek < 0) { tag.textContent = 'Starts ' + fmt(startDate); when.textContent = 'Your plan starts tomorrow. Week 1: ' + WEEKS[0].t + '.'; }
+  else if (curWeek >= 12) { tag.textContent = 'Plan complete'; when.textContent = 'Keep 2 DSA a day and keep interviewing.'; }
+  else { tag.textContent = 'Week ' + (curWeek + 1) + ' · day ' + (dayIdx % 7 + 1); when.textContent = todayD.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'}) + ' · ' + WEEKS[curWeek].t; }
+  DAILY.forEach((t, j) => list.append(box(`d-${todayISO}-${j}`, t)));
+  if (curWeek >= 0 && curWeek < 12) {
+    const open = WEEKS[curWeek].tasks.map((t, j) => [t, `w${curWeek}-${j}`]).filter(x => !state[x[1]]);
+    if (open.length) { const p = document.createElement('div'); p.className = 'note'; p.style.marginTop = '10px'; p.textContent = 'Still open this week:'; list.append(p); open.forEach(([t, id]) => list.append(box(id, t))); }
+  }
+}
+
+// Questions
+const qtabs = document.getElementById('qtabs'), qpanel = document.getElementById('qpanel');
+let qsel = Object.keys(QUESTIONS)[0];
+function renderQ(){
+  qtabs.innerHTML = '';
+  Object.keys(QUESTIONS).forEach(k => {
+    const ids = QUESTIONS[k].map((_, j) => `q-${k}-${j}`);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', k === qsel); b.textContent = `${k} ${doneOf(ids)}/${ids.length}`;
+    b.onclick = () => { qsel = k; renderQ(); }; qtabs.append(b);
+  });
+  qpanel.innerHTML = ''; QUESTIONS[qsel].forEach((q, j) => qpanel.append(box(`q-${qsel}-${j}`, q)));
+}
+
+// Final
+const finalEl = document.getElementById('final');
+FINAL.forEach((t, j) => finalEl.append(box(`f-${j}`, t)));
+
+function streakDays(){
+  let n = 0; const d = new Date(todayD);
+  if (!state[`d-${todayISO}-0`]) d.setDate(d.getDate() - 1);
+  while (true) { const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if (state[`d-${k}-0`]) { n++; d.setDate(d.getDate() - 1); } else break; }
+  return n;
+}
+function renderStreak(){
+  const el = document.getElementById('streak'); el.innerHTML = '';
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date(todayD); d.setDate(d.getDate() - i);
+    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const c = [0,1,2].filter(j => state[`d-${k}-${j}`]).length;
+    const x = document.createElement('i'); x.className = (c === 3 ? 'on' : c ? 'half' : '') + (i === 0 ? ' today' : '');
+    x.title = `${fmt(d)}: ${c}/3`; el.append(x);
+  }
+}
+
+function refresh(){
+  document.querySelectorAll('details.week summary').forEach(sm => {
+    const i = +sm.dataset.i, ids = weekIds(i), dn = doneOf(ids), p = dn / ids.length;
+    const status = i === curWeek ? '<span class="tag">This week</span>' : (i < curWeek && dn < ids.length ? '<span class="tag warn">Catch up</span>' : (i < curWeek ? '<span class="tag past">Done</span>' : ''));
+    const ms = WEEKS[i].milestone ? `<span class="tag">◆ ${WEEKS[i].milestone}</span>` : '';
+    sm.innerHTML = `<span class="n">W${i + 1}</span>${ring(p)}<span class="ttl">${WEEKS[i].t} ${status}${ms}<small>${weekRange(i)}</small></span><span class="pct">${dn}/${ids.length}</span>`;
+  });
+  const all = [...WEEKS.flatMap((_, i) => weekIds(i)), ...Object.keys(QUESTIONS).flatMap(k => QUESTIONS[k].map((_, j) => `q-${k}-${j}`)), ...FINAL.map((_, j) => `f-${j}`)];
+  const pct = Math.round(100 * doneOf(all) / all.length);
+  document.getElementById('s-pct').textContent = pct + '%'; document.getElementById('s-bar').style.width = pct + '%';
+  if (curWeek >= 0 && curWeek < 12) { document.getElementById('s-week').textContent = `${doneOf(weekIds(curWeek))}/${WEEKS[curWeek].tasks.length}`; document.getElementById('s-week-s').textContent = `Week ${curWeek + 1}: ${WEEKS[curWeek].t}`; }
+  else { document.getElementById('s-week').textContent = curWeek < 0 ? 'Starts' : 'Done'; document.getElementById('s-week-s').textContent = curWeek < 0 ? fmt(startDate) : 'All 12 weeks'; }
+  document.getElementById('s-streak').textContent = streakDays();
+  renderToday(); renderQ(); renderStreak();
+  document.querySelectorAll('#weeks .body').forEach((b, i) => b.querySelectorAll('input').forEach((c, j) => c.checked = !!state[`w${i}-${j}`]));
+  document.querySelectorAll('#final input').forEach((c, j) => c.checked = !!state[`f-${j}`]);
+}
+refresh();
+
+document.getElementById('export').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type:'application/json'}));
+  a.download = `prep-progress-${todayISO}.json`; a.click();
+};
+const fileIn = document.getElementById('importfile');
+document.getElementById('import').onclick = () => fileIn.click();
+fileIn.onchange = () => { const f = fileIn.files[0]; if (!f) return; f.text().then(t => { try { const s = JSON.parse(t); if (s && typeof s === 'object') { state = s; save(); refresh(); } } catch (e) { alert('That file is not a progress export.'); } }); };
+</script>
+</body>
+</html>
