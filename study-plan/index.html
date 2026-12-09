@@ -88,12 +88,19 @@ ul.out li{margin:2px 0}
 .res a{display:inline-block;margin:2px 8px 2px 0;font-size:13.5px;color:var(--accent)}
 a.src{font-size:12.5px;color:var(--accent)}
 section[hidden]{display:none}
+.links{margin:-14px 0 18px;display:flex;gap:14px;flex-wrap:wrap}
+.links a{font-size:13.5px;color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters select,.filters input[type=search]{font:400 14px var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.filters input[type=search]{flex:1;min-width:160px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Asmitha's interview prep</h1>
   <p class="sub">A full curriculum, 9 Dec 2026 → 2 Mar 2027. Study everything by 2 Feb, then apply hard to Tier-1 companies all of February. Built from your resume, LeetCode lists for 21 Tier-1 companies, and 2026 interview experiences. Progress is saved in this browser.</p>
+  <p class="links"><a href="../Asmitha_AG_Resume.pdf" target="_blank" rel="noopener">Your resume (PDF)</a><a href="https://leetcode.com/u/asmitha_gopichander/" target="_blank" rel="noopener">Your LeetCode</a><a href="https://github.com/assmitha2004" target="_blank" rel="noopener">Your GitHub</a></p>
   <div class="phase" id="phase"><span data-p="0">Phase 1 · Study everything · 9 Dec – 2 Feb</span><span data-p="1">Phase 2 · Apply + interview · 3 Feb – 2 Mar</span></div>
 
   <div class="stats">
@@ -114,6 +121,7 @@ section[hidden]{display:none}
     <button type="button" role="tab" data-v="weeks">Week by week</button>
     <button type="button" role="tab" data-v="courses">Courses</button>
     <button type="button" role="tab" data-v="rounds">What interviews ask</button>
+    <button type="button" role="tab" data-v="bank">Problem bank</button>
   </div>
 
   <section id="v-weeks">
@@ -124,6 +132,19 @@ section[hidden]{display:none}
   <section id="v-courses" hidden>
     <p class="note">The same work, organised like a semester: 11 courses, each with outcomes, resources and units due in a given week. Ticks are shared with the week view.</p>
     <div id="courses"></div>
+  </section>
+
+  <section id="v-bank" hidden>
+    <p class="note">All 3,083 problems from your uploaded list (it is Amazon's full list) and 20 more Tier-1 companies, each in that company's own frequency order. Ticks here count towards your streak. Use it after the weekly sets, or to drill the company you have an interview with.</p>
+    <div class="filters">
+      <select id="b-co" aria-label="Company"></select>
+      <select id="b-d" aria-label="Difficulty"><option value="">All levels</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select>
+      <input id="b-q" type="search" placeholder="Search title or topic" aria-label="Search">
+      <label class="chk"><input type="checkbox" id="b-hide"> Hide solved</label>
+    </div>
+    <div class="note" id="b-count"></div>
+    <div class="card" id="b-list"><p class="note" style="margin:0">Loading…</p></div>
+    <div class="tools"><button type="button" id="b-more" hidden>Show 50 more</button></div>
   </section>
 
   <section id="v-rounds" hidden>
@@ -255,7 +276,7 @@ function nextProblems(n){
   for (let i = 0; i <= upto && out.length < n; i++) for (const p of PROBLEMS[i]) { if (out.length >= n) break; if (!state['p-' + p[1]]) out.push(p); }
   return out;
 }
-const solvedToday = () => ALLP.filter(p => state['p-' + p[1]] === todayISO);
+const solvedToday = () => { const seen = new Set(), out = []; const pool = ALLP.concat(typeof BANK !== 'undefined' ? BANK.map(b => [b[0], b[1], b[2], '']) : []); for (const p of pool) if (state['p-' + p[1]] === todayISO && !seen.has(p[1])) { seen.add(p[1]); out.push(p); } return out; };
 function renderToday(){
   const list = document.getElementById('today-list'); list.innerHTML = '';
   const tag = document.getElementById('today-tag'), when = document.getElementById('today-when');
@@ -301,7 +322,7 @@ const finalEl = document.getElementById('final');
 FINAL.forEach((t, j) => finalEl.append(box(`f-${j}`, t)));
 
 // Streak: a day counts if 2+ problems were ticked that day (or the old daily DSA box was ticked)
-function solvedOn(k){ return ALLP.filter(p => state['p-' + p[1]] === k).length; }
+function solvedOn(k){ let n = 0; for (const key in state) if (key.startsWith('p-') && state[key] === k) n++; return n; }
 const dayOK = k => solvedOn(k) >= 2 || !!state[`d-${k}-0`];
 function streakDays(){
   let n = 0; const d = new Date(todayD);
@@ -334,7 +355,7 @@ function refresh(){
   else { document.getElementById('s-week').textContent = curWeek < 0 ? 'Starts' : 'Done'; document.getElementById('s-week-s').textContent = curWeek < 0 ? fmt(startDate) : 'All weeks'; }
   document.getElementById('s-streak').textContent = streakDays();
   document.querySelectorAll('#phase span').forEach(s => s.classList.toggle('on', +s.dataset.p === (curWeek >= STUDY_WEEKS ? 1 : 0)));
-  renderToday(); renderQ(); renderStreak(); renderRedo(); renderCourses();
+  renderToday(); renderQ(); renderStreak(); renderRedo(); renderCourses(); if (typeof renderBank === 'function' && bankLoaded) renderBank();
   document.querySelectorAll('#final input').forEach((c, j) => c.checked = !!state[`f-${j}`]);
 }
 // Courses (semester view)
@@ -359,11 +380,35 @@ function renderCourses(){
 // Interview rounds
 document.getElementById('rounds').innerHTML = ROUNDS.map(r => `<div class="card"><h3 style="margin:0 0 6px;font-size:16px">${r.co}</h3><ul class="out">${r.pts.map(p => `<li>${p}</li>`).join('')}</ul><a class="src" href="${r.url}" target="_blank" rel="noopener">Source</a></div>`).join('');
 // View tabs
-const views = ['weeks', 'courses', 'rounds'];
+// Problem bank (lazy-loaded from bank.js)
+let bankLoaded = false, bankShown = 50;
+const bCo = document.getElementById('b-co'), bD = document.getElementById('b-d'), bQ = document.getElementById('b-q'), bHide = document.getElementById('b-hide'), bList = document.getElementById('b-list'), bMore = document.getElementById('b-more');
+function loadBank(){
+  if (bankLoaded) return; bankLoaded = true;
+  const sc = document.createElement('script'); sc.src = 'bank.js';
+  sc.onload = () => { bCo.innerHTML = Object.keys(ORDERS).filter(k => k !== 'Your list').map(k => `<option>${k}</option>`).join('').replace('<option>Amazon</option>', '<option value="Amazon">Amazon (your uploaded list)</option>'); renderBank(); };
+  sc.onerror = () => { bList.innerHTML = '<p class="note" style="margin:0">Could not load the problem bank. Check your connection and reload.</p>'; };
+  document.body.append(sc);
+}
+function renderBank(){
+  if (typeof BANK === 'undefined') return;
+  const q = bQ.value.trim().toLowerCase(), d = bD.value, hide = bHide.checked;
+  const rows = (ORDERS[bCo.value] || []).map(i => BANK[i]).filter(b => (!d || b[2] === d) && (!q || b[0].toLowerCase().includes(q) || b[3].toLowerCase().includes(q)) && (!hide || !state['p-' + b[1]]));
+  const solved = (ORDERS[bCo.value] || []).filter(i => state['p-' + BANK[i][1]]).length;
+  document.getElementById('b-count').textContent = `${rows.length} shown · ${solved}/${(ORDERS[bCo.value] || []).length} of ${bCo.value}'s list solved`;
+  bList.innerHTML = '';
+  rows.slice(0, bankShown).forEach(b => bList.append(prow([b[0], b[1], b[2], b[3]])));
+  if (!rows.length) bList.innerHTML = '<p class="note" style="margin:0">No problems match.</p>';
+  bMore.hidden = rows.length <= bankShown;
+}
+[bCo, bD, bHide].forEach(el => el.addEventListener('change', () => { bankShown = 50; renderBank(); }));
+bQ.addEventListener('input', () => { bankShown = 50; renderBank(); });
+bMore.onclick = () => { bankShown += 50; renderBank(); };
+const views = ['weeks', 'courses', 'rounds', 'bank'];
 let view = 'weeks';
 try { view = localStorage.getItem(KEY + '-view') || 'weeks'; } catch (e) {}
 if (!views.includes(view)) view = 'weeks';
-function setView(v){ view = v; views.forEach(x => document.getElementById('v-' + x).hidden = x !== v); document.querySelectorAll('#viewtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); try { localStorage.setItem(KEY + '-view', v); } catch (e) {} }
+function setView(v){ view = v; views.forEach(x => document.getElementById('v-' + x).hidden = x !== v); document.querySelectorAll('#viewtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); try { localStorage.setItem(KEY + '-view', v); } catch (e) {} if (v === 'bank') loadBank(); }
 document.querySelectorAll('#viewtabs button').forEach(b => b.onclick = () => setView(b.dataset.v));
 setView(view);
 refresh();
