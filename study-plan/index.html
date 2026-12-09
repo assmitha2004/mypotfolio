@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Interview Prep · 12-week plan</title>
+<title>Interview Prep · Dec–Feb plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -60,18 +60,37 @@ details.week .body{padding:0 18px}
 .streak i.half{background:var(--accent);opacity:.4}
 .streak i.today{outline:2px solid var(--ink);outline-offset:1px}
 footer{margin-top:40px;color:var(--muted);font-size:12.5px}
-@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+.stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}}
+.phase{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.phase span{font:500 12.5px var(--font);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.phase span.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+h4{font-size:13px;margin:14px 0 2px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.pr{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pr input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.pr input:checked{background:var(--accent);border-color:var(--accent)}
+.pr input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pr a{flex:1;color:var(--ink);text-decoration:none}
+.pr a:hover{text-decoration:underline}
+.pr.done a{color:var(--done);text-decoration:line-through}
+.d{font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;flex:none}
+.d.E{background:#e3f1e8;color:#0f5132}.d.M{background:#fff4e0;color:#8a5300}.d.H{background:#fde8e8;color:#9b1c1c}
+@media (prefers-color-scheme:dark){.d.E{background:#1d3527;color:#6fcf97}.d.M{background:#3a2c14;color:#f0b35a}.d.H{background:#3d1a1a;color:#f19999}}
+.redo{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 11.5px var(--font);padding:3px 7px;border-radius:7px;cursor:pointer}
+.redo.on{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Asmitha's interview prep</h1>
-  <p class="sub">12 weeks, 9 Dec 2026 → 2 Mar 2027. Tick things off as you go; progress is saved in this browser.</p>
+  <p class="sub">9 Dec 2026 → 2 Mar 2027. Study everything by 2 Feb, then apply hard to Tier-1 companies all of February. Progress is saved in this browser.</p>
+  <div class="phase" id="phase"><span data-p="0">Phase 1 · Study everything · 9 Dec – 2 Feb</span><span data-p="1">Phase 2 · Apply + interview · 3 Feb – 2 Mar</span></div>
 
   <div class="stats">
     <div class="stat"><div class="k">This week</div><div class="v" id="s-week">–</div><div class="s" id="s-week-s"></div></div>
+    <div class="stat"><div class="k">LeetCode</div><div class="v" id="s-lc">0</div><div class="bar"><i id="s-lc-bar" style="width:0"></i></div><div class="s" id="s-lc-s"></div></div>
     <div class="stat"><div class="k">Overall</div><div class="v" id="s-pct">0%</div><div class="bar"><i id="s-bar" style="width:0"></i></div></div>
-    <div class="stat"><div class="k">Daily streak</div><div class="v" id="s-streak">0</div><div class="s">days with 2 DSA done</div></div>
+    <div class="stat"><div class="k">Daily streak</div><div class="v" id="s-streak">0</div><div class="s">days with 2+ problems</div></div>
   </div>
 
   <div class="card today" id="today-card">
@@ -82,8 +101,12 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px}
   </div>
 
   <h2>Week by week</h2>
-  <p class="note">Weekday nights: 2 DSA problems + 45 min on the week's topic. Train commute: re-read notes, say answers in your head. Weekends: 4–5 hours on the week's project or topic. Sunday: redo the DSA problems you couldn't solve.</p>
+  <p class="note">Weekday nights: 2 problems from the week's list + 45 min on the week's topic. Train: revise notes and say answers in your head. Weekends: 6 problems (Sunday timed, 30–40 min each) + 4 hours on the topic. Mark a problem <b>Redo</b> if you needed the solution, and redo those on Sunday.</p>
   <div id="weeks"></div>
+
+  <h2>Redo list</h2>
+  <p class="note">Problems you marked Redo. Solve each again without help, 3+ days later, then un-mark it.</p>
+  <div class="card" id="redo-list"></div>
 
   <h2>Interview questions to practise</h2>
   <p class="note">Tick a question only when you can answer it out loud in under 2 minutes, without notes.</p>
@@ -98,26 +121,30 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px}
     <button type="button" id="import">Import progress</button>
     <input type="file" id="importfile" accept="application/json" hidden>
   </div>
-  <footer>Progress lives in this browser only. To move it to your phone, use Export here and Import there.</footer>
+  <footer>Progress lives in this browser only. To move it to your phone, use Export here and Import there. Problems are from your company-frequency list, highest frequency first within each pattern.</footer>
 </div>
 
 <script>
 const START = '2026-12-09';
+const STUDY_WEEKS = 8;
+const PROBLEMS = [[["Two Sum","two-sum","E"],["Best Time to Buy and Sell Stock","best-time-to-buy-and-sell-stock","E"],["Group Anagrams","group-anagrams","M"],["3Sum","3sum","M"],["Longest Common Prefix","longest-common-prefix","E"],["Longest Consecutive Sequence","longest-consecutive-sequence","M"],["Majority Element","majority-element","E"],["Merge Sorted Array","merge-sorted-array","E"],["Valid Anagram","valid-anagram","E"],["Spiral Matrix","spiral-matrix","M"],["Remove Duplicates from Sorted Array","remove-duplicates-from-sorted-array","E"],["Next Permutation","next-permutation","M"],["Reverse Integer","reverse-integer","M"],["Rotate Image","rotate-image","M"],["Sort Colors","sort-colors","M"],["Move Zeroes","move-zeroes","E"]],[["Longest Substring Without Repeating Characters","longest-substring-without-repeating-characters","M"],["Merge Intervals","merge-intervals","M"],["Container With Most Water","container-with-most-water","M"],["Subarray Sum Equals K","subarray-sum-equals-k","M"],["Product of Array Except Self","product-of-array-except-self","M"],["Jump Game","jump-game","M"],["Fruit Into Baskets","fruit-into-baskets","M"],["Minimum Window Substring","minimum-window-substring","H"],["Longest Repeating Character Replacement","longest-repeating-character-replacement","M"],["Jump Game II","jump-game-ii","M"],["Max Consecutive Ones III","max-consecutive-ones-iii","M"],["Minimum Size Subarray Sum","minimum-size-subarray-sum","M"],["Contains Duplicate II","contains-duplicate-ii","E"],["Contiguous Array","contiguous-array","M"],["Find Pivot Index","find-pivot-index","E"],["Subarray Sums Divisible by K","subarray-sums-divisible-by-k","M"]],[["Trapping Rain Water","trapping-rain-water","H"],["Median of Two Sorted Arrays","median-of-two-sorted-arrays","H"],["Koko Eating Bananas","koko-eating-bananas","M"],["Valid Parentheses","valid-parentheses","E"],["Search in Rotated Sorted Array","search-in-rotated-sorted-array","M"],["Find First and Last Position of Element in Sorted Array","find-first-and-last-position-of-element-in-sorted-array","M"],["Capacity To Ship Packages Within D Days","capacity-to-ship-packages-within-d-days","M"],["Largest Rectangle in Histogram","largest-rectangle-in-histogram","H"],["Asteroid Collision","asteroid-collision","M"],["Find Peak Element","find-peak-element","M"],["Single Element in a Sorted Array","single-element-in-a-sorted-array","M"],["Sqrt(x)","sqrtx","E"],["Daily Temperatures","daily-temperatures","M"],["Next Greater Element I","next-greater-element-i","E"],["Next Greater Element II","next-greater-element-ii","M"],["Longest Valid Parentheses","longest-valid-parentheses","H"]],[["Add Two Numbers","add-two-numbers","M"],["Reorganize String","reorganize-string","M"],["Merge k Sorted Lists","merge-k-sorted-lists","H"],["Top K Frequent Elements","top-k-frequent-elements","M"],["Copy List with Random Pointer","copy-list-with-random-pointer","M"],["Sliding Window Maximum","sliding-window-maximum","H"],["Merge Two Sorted Lists","merge-two-sorted-lists","E"],["Kth Largest Element in an Array","kth-largest-element-in-an-array","M"],["Task Scheduler","task-scheduler","M"],["Meeting Rooms II","meeting-rooms-ii","M"],["Reverse Linked List","reverse-linked-list","E"],["Palindrome Linked List","palindrome-linked-list","E"],["Reverse Nodes in k-Group","reverse-nodes-in-k-group","H"],["Reorder List","reorder-list","M"],["K Closest Points to Origin","k-closest-points-to-origin","M"],["Linked List Cycle","linked-list-cycle","E"]],[["Lowest Common Ancestor of a Binary Tree","lowest-common-ancestor-of-a-binary-tree","M"],["Binary Tree Maximum Path Sum","binary-tree-maximum-path-sum","H"],["Binary Tree Right Side View","binary-tree-right-side-view","M"],["Serialize and Deserialize Binary Tree","serialize-and-deserialize-binary-tree","H"],["All Nodes Distance K in Binary Tree","all-nodes-distance-k-in-binary-tree","M"],["Binary Tree Level Order Traversal","binary-tree-level-order-traversal","M"],["Validate Binary Search Tree","validate-binary-search-tree","M"],["Binary Tree Zigzag Level Order Traversal","binary-tree-zigzag-level-order-traversal","M"],["Diameter of Binary Tree","diameter-of-binary-tree","E"],["Balanced Binary Tree","balanced-binary-tree","E"],["Symmetric Tree","symmetric-tree","E"],["Vertical Order Traversal of a Binary Tree","vertical-order-traversal-of-a-binary-tree","H"],["Same Tree","same-tree","E"],["Construct Binary Tree from Preorder and Inorder Traversal","construct-binary-tree-from-preorder-and-inorder-traversal","M"],["Populating Next Right Pointers in Each Node","populating-next-right-pointers-in-each-node","M"],["Maximum Depth of Binary Tree","maximum-depth-of-binary-tree","E"]],[["Number of Islands","number-of-islands","M"],["Course Schedule","course-schedule","M"],["Rotting Oranges","rotting-oranges","M"],["Word Ladder","word-ladder","H"],["Course Schedule II","course-schedule-ii","M"],["Flood Fill","flood-fill","E"],["Number of Provinces","number-of-provinces","M"],["Evaluate Division","evaluate-division","M"],["Surrounded Regions","surrounded-regions","M"],["Pacific Atlantic Water Flow","pacific-atlantic-water-flow","M"],["Cheapest Flights Within K Stops","cheapest-flights-within-k-stops","M"],["Accounts Merge","accounts-merge","M"],["Word Ladder II","word-ladder-ii","H"],["Clone Graph","clone-graph","M"],["Open the Lock","open-the-lock","M"],["Snakes and Ladders","snakes-and-ladders","M"]],[["Generate Parentheses","generate-parentheses","M"],["Letter Combinations of a Phone Number","letter-combinations-of-a-phone-number","M"],["Word Search","word-search","M"],["Subsets","subsets","M"],["N-Queens","n-queens","H"],["Single Number","single-number","E"],["Permutations","permutations","M"],["Combination Sum","combination-sum","M"],["Palindrome Partitioning","palindrome-partitioning","M"],["Add Binary","add-binary","E"],["Sudoku Solver","sudoku-solver","H"],["Target Sum","target-sum","M"],["Subsets II","subsets-ii","M"],["Permutations II","permutations-ii","M"]],[["Longest Palindromic Substring","longest-palindromic-substring","M"],["Maximum Subarray","maximum-subarray","M"],["House Robber","house-robber","M"],["Climbing Stairs","climbing-stairs","E"],["Coin Change","coin-change","M"],["Longest Common Subsequence","longest-common-subsequence","M"],["Unique Paths","unique-paths","M"],["Word Break","word-break","M"],["Best Time to Buy and Sell Stock II","best-time-to-buy-and-sell-stock-ii","M"],["Regular Expression Matching","regular-expression-matching","H"],["Maximum Product Subarray","maximum-product-subarray","M"],["Edit Distance","edit-distance","M"],["Concatenated Words","concatenated-words","H"],["Partition Equal Subset Sum","partition-equal-subset-sum","M"],["Word Search II","word-search-ii","H"],["Implement Trie (Prefix Tree)","implement-trie-prefix-tree","M"],["Non-overlapping Intervals","non-overlapping-intervals","M"],["Minimum Path Sum","minimum-path-sum","M"]],[["LRU Cache","lru-cache","M"],["Find Median from Data Stream","find-median-from-data-stream","H"],["First Missing Positive","first-missing-positive","H"],["Min Stack","min-stack","M"],["4Sum","4sum","M"],["Insert Delete GetRandom O(1)","insert-delete-getrandom-o1","M"],["Valid Sudoku","valid-sudoku","M"],["Search a 2D Matrix","search-a-2d-matrix","M"],["Zigzag Conversion","zigzag-conversion","M"],["Rotate Array","rotate-array","M"],["Find the Duplicate Number","find-the-duplicate-number","M"],["Two Sum II - Input Array Is Sorted","two-sum-ii-input-array-is-sorted","M"],["String to Integer (atoi)","string-to-integer-atoi","M"],["Set Matrix Zeroes","set-matrix-zeroes","M"],["String Compression","string-compression","M"]],[["Split Array Largest Sum","split-array-largest-sum","H"],["LFU Cache","lfu-cache","H"],["Candy","candy","H"],["Maximum Profit in Job Scheduling","maximum-profit-in-job-scheduling","H"],["Basic Calculator","basic-calculator","H"],["Word Break II","word-break-ii","H"],["Time Based Key-Value Store","time-based-key-value-store","M"],["Integer to English Words","integer-to-english-words","H"],["Maximal Rectangle","maximal-rectangle","H"],["Subarrays with K Different Integers","subarrays-with-k-different-integers","H"],["Online Stock Span","online-stock-span","M"],["Reverse Pairs","reverse-pairs","H"],["Critical Connections in a Network","critical-connections-in-a-network","H"],["Sum of Total Strength of Wizards","sum-of-total-strength-of-wizards","H"],["Russian Doll Envelopes","russian-doll-envelopes","H"]],[["Integer to Roman","integer-to-roman","M"],["Odd Even Linked List","odd-even-linked-list","M"],["Remove Nth Node From End of List","remove-nth-node-from-end-of-list","M"],["Pow(x, n)","powx-n","M"],["Longest Increasing Subsequence","longest-increasing-subsequence","M"],["3Sum Closest","3sum-closest","M"],["Gas Station","gas-station","M"],["Sum of Subarray Minimums","sum-of-subarray-minimums","M"],["Reverse Words in a String","reverse-words-in-a-string","M"],["Search a 2D Matrix II","search-a-2d-matrix-ii","M"],["Rotate List","rotate-list","M"],["Largest Number","largest-number","M"],["Remove Duplicates from Sorted Array II","remove-duplicates-from-sorted-array-ii","M"],["Basic Calculator II","basic-calculator-ii","M"],["Decode String","decode-string","M"]],[["Find Minimum in Rotated Sorted Array","find-minimum-in-rotated-sorted-array","M"],["Count Primes","count-primes","M"],["Evaluate Reverse Polish Notation","evaluate-reverse-polish-notation","M"],["Remove K Digits","remove-k-digits","M"],["Find All Anagrams in a String","find-all-anagrams-in-a-string","M"],["Sort List","sort-list","M"],["Permutation in String","permutation-in-string","M"],["Peak Index in a Mountain Array","peak-index-in-a-mountain-array","M"],["Lowest Common Ancestor of a Binary Search Tree","lowest-common-ancestor-of-a-binary-search-tree","M"],["Plates Between Candles","plates-between-candles","M"],["Rearrange Array Elements by Sign","rearrange-array-elements-by-sign","M"],["Divide Two Integers","divide-two-integers","M"],["Reverse Linked List II","reverse-linked-list-ii","M"],["Minimum Time to Complete All Deliveries","minimum-time-to-complete-all-deliveries","M"],["Linked List Cycle II","linked-list-cycle-ii","M"]]];
+const SQLP = [["Recyclable and Low Fat Products","recyclable-and-low-fat-products","E"],["Combine Two Tables","combine-two-tables","E"],["Second Highest Salary","second-highest-salary","M"],["Article Views I","article-views-i","E"],["Rising Temperature","rising-temperature","E"],["Employees Earning More Than Their Managers","employees-earning-more-than-their-managers","E"],["Managers with at Least 5 Direct Reports","managers-with-at-least-5-direct-reports","M"],["Average Selling Price","average-selling-price","E"],["Average Time of Process per Machine","average-time-of-process-per-machine","E"],["Big Countries","big-countries","E"]];
 const WEEKS = [
- {t:'PayLedger: the money flow', tasks:['Draw the transfer flow from memory: validate → idempotency check → lock wallets → ledger rows → commit','Learn double-entry, integer paise and JWT auth','Answer the first 5 PayLedger questions out loud','DSA: arrays, hashing, two pointers']},
- {t:'PayLedger: concurrency and tests', tasks:['Learn row locks, deadlocks, fixed lock order, idempotency keys','Re-run the 50-transfer test and explain the result','Read 3 of your 43 tests and the GitHub Actions file','Answer all remaining PayLedger questions','DSA: sliding window, prefix sums']},
- {t:'SQL and transactions', milestone:'Projects + SQL ready', tasks:['Joins, GROUP BY/HAVING, subqueries, window functions','ACID, isolation levels, optimistic vs pessimistic locking','Solve 20 SQL problems','Milestone: explain PayLedger + SQL without notes','DSA: binary search']},
- {t:'JavaScript', tasks:['Closures, <code>this</code>, hoisting, event loop, promises, async/await','Write debounce, throttle and a <code>Promise.all</code> polyfill','DSA: stacks, monotonic stack, queues']},
- {t:'TypeScript and Node.js', tasks:['TypeScript: types vs interfaces, generics, narrowing, utility types','Node: event loop, middleware, error handling, REST status codes','Use Redis once in real code (cache a balance) or remove it from the resume','DSA: linked lists']},
- {t:'React and Barclays', tasks:['Hooks, <code>useEffect</code> dependencies and cleanup, re-renders, keys, Context','Build a debounced search box','Answer all Barclays questions; prepare your C-DAC answer','DSA: trees, traversals']},
- {t:'Voice Khata', tasks:['LLM basics, JSON output, Zod validation, the amount guardrail','Append-only ledger, offline retries, UPI links','Ship one more feature and check the live demo','DSA: BST, lowest common ancestor']},
- {t:'Kural RAG', tasks:['BM25, embeddings (LaBSE), cross-encoder reranking, Hit@1 and Hit@5','Write down exactly which part you built','Answer all Kural RAG questions','DSA: heaps, top-K']},
- {t:'CS fundamentals', tasks:['OS: processes, threads, deadlock, mutex vs semaphore, paging','Networks: TCP vs UDP, HTTPS, DNS, what happens when you type a URL','OOP: four pillars, SOLID; one page of notes per subject','DSA: graphs, BFS, DFS']},
- {t:'System design basics + low-level design', tasks:['Load balancer, caching, replication, sharding, queues, CAP theorem','Low-level design: parking lot, Splitwise','DSA: topological sort, Dijkstra, union-find']},
- {t:'High-level design', tasks:['Design a URL shortener and a payment system (use PayLedger)','Decide: keep "System Design" in the headline, or remove it','DSA: dynamic programming (1-D, knapsack)']},
- {t:'Mock interviews', tasks:['2 DSA mocks and 1 project mock','Polish "tell me about yourself" and HR answers','Run the final checklist below','DSA: dynamic programming (LCS, grids)']}
+ {t:'PayLedger: the money flow', dsa:'Arrays, hashing, two pointers', tasks:['Draw the transfer flow from memory: validate → idempotency check → lock wallets → ledger rows → commit','Learn double-entry, integer paise and JWT auth','Answer the first 5 PayLedger questions out loud']},
+ {t:'PayLedger: concurrency and tests', dsa:'Sliding window, prefix sums, intervals, greedy', tasks:['Learn row locks, deadlocks, fixed lock order, idempotency keys','Re-run the 50-transfer test and explain the result','Read 3 of your 43 tests and the GitHub Actions file','Answer all remaining PayLedger questions']},
+ {t:'SQL and transactions', dsa:'Binary search, stack, monotonic stack', sql:true, milestone:'Projects + SQL ready', tasks:['Joins, GROUP BY/HAVING, subqueries, window functions (RANK, ROW_NUMBER, LAG)','ACID, isolation levels, optimistic vs pessimistic locking, indexes (B-tree), normalization','Solve the 10 SQL problems below','Milestone: explain PayLedger + SQL without notes']},
+ {t:'JavaScript, TypeScript and Node', dsa:'Linked lists, heaps, top-K', tasks:['Closures, <code>this</code>, hoisting, event loop, promises, async/await','Write debounce, throttle and a <code>Promise.all</code> polyfill from memory','TypeScript: types vs interfaces, generics, narrowing, utility types','Node: event loop, middleware, error handling, REST status codes','Use Redis once in real code (cache a balance) or remove it from the resume']},
+ {t:'React, Barclays and C-DAC', dsa:'Trees and BST', tasks:['Hooks, <code>useEffect</code> dependencies and cleanup, re-renders, keys, Context','Build a debounced search box','Answer all Barclays questions','Answer all C-DAC questions']},
+ {t:'AI projects: Voice Khata + Kural RAG', dsa:'Graphs: BFS, DFS, topological sort, union-find, shortest path', tasks:['Voice Khata: LLM JSON output, Zod validation, the amount guardrail, append-only ledger, UPI links','Kural RAG: BM25, embeddings (LaBSE), cross-encoder reranking, Hit@1 / Hit@5','Write down exactly which part of Kural RAG you built','Answer all Voice Khata and Kural RAG questions','Ship one more Voice Khata feature; check the live demo loads']},
+ {t:'CS fundamentals', dsa:'Backtracking and bit manipulation', tasks:['OS: processes vs threads, deadlock, mutex vs semaphore, paging, virtual memory','Networks: TCP vs UDP, HTTP/HTTPS, DNS, what happens when you type a URL','OOP: four pillars, SOLID, composition vs inheritance','DBMS: indexing, normalization, transactions recap','One page of notes per subject']},
+ {t:'System design: basics, LLD and HLD', dsa:'Dynamic programming and tries', milestone:'Study complete: start applying hard', tasks:['Load balancer, caching, replication, sharding, queues, CAP theorem, rate limiting','Low-level design: parking lot, Splitwise (class diagram + code)','High-level design: URL shortener and a payment system (use PayLedger)','Decide: keep "System Design" in the headline, or remove it','Update resume + LinkedIn with anything new; ask 5 people for referrals']},
+ {t:'Apply sprint 1 + mocks', dsa:'Most-asked mediums + design (LRU, Min Stack)', phase2:true, tasks:['Apply to 15 Tier-1/2 roles a day; track every one','Send 2 referral requests a day on LinkedIn','1 DSA mock (timed, 2 problems in 60 min, talking out loud)','Write 6 STAR stories: conflict, failure, deadline, ownership, learning fast, helping a teammate']},
+ {t:'Hard problems + design rounds', dsa:'Hard set: 45 min each, timed', phase2:true, tasks:['Keep 15 applications + 2 referral requests a day','1 more HLD: chat app or notification service','2 mocks: one DSA, one project deep-dive','Do 1 online assessment under real conditions (90 min, 2–3 problems)']},
+ {t:'Interview loop', dsa:'Mixed revision', phase2:true, tasks:['Keep applying daily; follow up on applications older than 10 days','Clear the Redo list','After every real interview, write down the questions and what you missed','Polish "tell me about yourself" and "why leave C-DAC"']},
+ {t:'Final week', dsa:'Mixed revision', phase2:true, tasks:['2 DSA mocks and 1 project mock','Run the final checklist below','Keep applying daily']}
 ];
-const DAILY = ['2 DSA problems (say the time and space complexity out loud)','45 min on this week\'s topic','Commute: revise notes or practise 3 answers in your head'];
+const DAILY = ['Today\'s 2 problems (say the time and space complexity out loud)','45 min on this week\'s topic','Commute: revise notes or practise 3 answers in your head'];
+const DAILY_P2 = ['Today\'s 2 problems (say the time and space complexity out loud)','Apply to 15 roles + 2 referral requests','Commute: practise 3 answers in your head'];
 const QUESTIONS = {
  'PayLedger':['Walk me through what happens when user A sends ₹100 to user B.','What is a race condition? Show me one that could happen in your app.','Why SELECT FOR UPDATE and not optimistic locking (a version column)? When is optimistic better?','What is a deadlock? How did your fixed lock order prevent it?','The client times out and retries. How do you make sure money moves only once?','Where is the idempotency key stored, and for how long?','What happens if the server crashes after debiting A but before crediting B?','Why integer paise? What about currencies with 3 decimal places?','How do you verify the ledger is correct? (Sum of all entries = 0.)','Explain ACID using your app as the example.','How would you scale this to 1 million users?','How do you secure the JWT secret and passwords?','Show me a test you wrote and explain what it proves.'],
  'Voice Khata':['Why did you build this? Who is the user?','LLMs hallucinate. How do you stop it from writing ₹2,500 when the shopkeeper said ₹250?','Why SQLite and not MySQL or PostgreSQL? When would you switch?','How do you handle Tamil, Tanglish and English in the same sentence?','Why can\'t entries be edited? How is a mistake corrected?','What happens if the phone loses internet mid-save?','How would you support 10,000 shops?','What\'s still unfinished, and what\'s your plan for it?'],
@@ -134,14 +161,17 @@ try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
 const MS = 864e5;
-const iso = d => d.toISOString().slice(0, 10);
+const NW = WEEKS.length;
 const startDate = new Date(START + 'T00:00:00');
 const now = new Date(); const todayD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const todayISO = `${todayD.getFullYear()}-${String(todayD.getMonth()+1).padStart(2,'0')}-${String(todayD.getDate()).padStart(2,'0')}`;
-const dayIdx = Math.floor((todayD - startDate) / MS);
-const curWeek = dayIdx < 0 ? -1 : Math.min(Math.floor(dayIdx / 7), 12);
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayISO = isoOf(todayD);
+const dayIdx = Math.round((todayD - startDate) / MS);
+const curWeek = dayIdx < 0 ? -1 : Math.min(Math.floor(dayIdx / 7), NW);
 const fmt = d => d.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
 const weekRange = i => { const a = new Date(startDate.getTime() + i * 7 * MS), b = new Date(a.getTime() + 6 * MS); return `${fmt(a)} – ${fmt(b)}`; };
+const LC = s => `https://leetcode.com/problems/${s}/`;
+const DL = {E:'Easy', M:'Med', H:'Hard'};
 
 function box(id, html){
   const l = document.createElement('label'); l.className = 't';
@@ -150,33 +180,86 @@ function box(id, html){
   const s = document.createElement('span'); s.innerHTML = html;
   l.append(c, s); return l;
 }
-const weekIds = i => WEEKS[i].tasks.map((_, j) => `w${i}-${j}`);
+// A problem row: tick stores the date solved (drives the streak), Redo flags it for revision
+function prow([title, slug, d]){
+  const row = document.createElement('div'); row.className = 'pr' + (state['p-' + slug] ? ' done' : '');
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!state['p-' + slug];
+  c.setAttribute('aria-label', 'Solved ' + title);
+  c.addEventListener('change', () => { if (c.checked) state['p-' + slug] = todayISO; else delete state['p-' + slug]; save(); refresh(); });
+  const a = document.createElement('a'); a.href = LC(slug); a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
+  const b = document.createElement('span'); b.className = 'd ' + d; b.textContent = DL[d] || d;
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'redo' + (state['r-' + slug] ? ' on' : ''); r.textContent = 'Redo';
+  r.title = 'Mark if you needed the solution';
+  r.addEventListener('click', () => { if (state['r-' + slug]) delete state['r-' + slug]; else state['r-' + slug] = 1; save(); refresh(); });
+  row.append(c, a, b, r); return row;
+}
+const ALLP = PROBLEMS.flat().concat(SQLP);
+const weekIds = i => [...WEEKS[i].tasks.map((_, j) => `w${i}-${j}`), ...PROBLEMS[i].map(p => 'p-' + p[1]), ...(WEEKS[i].sql ? SQLP.map(p => 'p-' + p[1]) : [])];
 const doneOf = ids => ids.filter(id => state[id]).length;
 function ring(p){ const C = 2 * Math.PI * 13; return `<svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}" transform="rotate(-90 17 17)"/></svg>`; }
 
 // Weeks
 const weeksEl = document.getElementById('weeks');
-WEEKS.forEach((w, i) => {
-  const d = document.createElement('details'); d.className = 'week' + (i === curWeek ? ' current' : '');
-  if (i === curWeek || (curWeek < 0 && i === 0)) d.open = true;
-  const sm = document.createElement('summary'); sm.dataset.i = i; d.append(sm);
-  const b = document.createElement('div'); b.className = 'body';
-  w.tasks.forEach((t, j) => b.append(box(`w${i}-${j}`, t)));
-  d.append(b); weeksEl.append(d);
-});
+const openState = {};
+function renderWeeks(){
+  weeksEl.querySelectorAll('details').forEach((d, i) => openState[i] = d.open);
+  weeksEl.innerHTML = '';
+  WEEKS.forEach((w, i) => {
+    const d = document.createElement('details'); d.className = 'week' + (i === curWeek ? ' current' : '');
+    d.open = i in openState ? openState[i] : (i === curWeek || (curWeek < 0 && i === 0));
+    const ids = weekIds(i), dn = doneOf(ids), p = dn / ids.length;
+    const status = i === curWeek ? '<span class="tag">This week</span>' : (i < curWeek && dn < ids.length ? '<span class="tag warn">Catch up</span>' : (i < curWeek ? '<span class="tag past">Done</span>' : ''));
+    const ms = w.milestone ? `<span class="tag">◆ ${w.milestone}</span>` : '';
+    const sm = document.createElement('summary');
+    sm.innerHTML = `<span class="n">W${i + 1}</span>${ring(p)}<span class="ttl">${w.t} ${status}${ms}<small>${weekRange(i)} · DSA: ${w.dsa}</small></span><span class="pct">${dn}/${ids.length}</span>`;
+    d.append(sm);
+    const b = document.createElement('div'); b.className = 'body';
+    const h1 = document.createElement('h4'); h1.textContent = 'Topic'; b.append(h1);
+    w.tasks.forEach((t, j) => b.append(box(`w${i}-${j}`, t)));
+    const pd = doneOf(PROBLEMS[i].map(p => 'p-' + p[1]));
+    const h2 = document.createElement('h4'); h2.textContent = `LeetCode · ${w.dsa} · ${pd}/${PROBLEMS[i].length}`; b.append(h2);
+    PROBLEMS[i].forEach(p => b.append(prow(p)));
+    if (w.sql) {
+      const h3 = document.createElement('h4'); h3.textContent = `SQL · ${doneOf(SQLP.map(p => 'p-' + p[1]))}/${SQLP.length}`; b.append(h3);
+      SQLP.forEach(p => b.append(prow(p)));
+    }
+    d.append(b); weeksEl.append(d);
+  });
+}
 
-// Today
+// Today: next 2 unsolved problems (catch-up weeks first), then the daily habits
+function nextProblems(n){
+  const out = [];
+  const upto = Math.min(Math.max(curWeek, 0), NW - 1);
+  for (let i = 0; i <= upto && out.length < n; i++) for (const p of PROBLEMS[i]) { if (out.length >= n) break; if (!state['p-' + p[1]]) out.push(p); }
+  return out;
+}
+const solvedToday = () => ALLP.filter(p => state['p-' + p[1]] === todayISO);
 function renderToday(){
   const list = document.getElementById('today-list'); list.innerHTML = '';
   const tag = document.getElementById('today-tag'), when = document.getElementById('today-when');
-  if (curWeek < 0) { tag.textContent = 'Starts ' + fmt(startDate); when.textContent = 'Your plan starts tomorrow. Week 1: ' + WEEKS[0].t + '.'; }
-  else if (curWeek >= 12) { tag.textContent = 'Plan complete'; when.textContent = 'Keep 2 DSA a day and keep interviewing.'; }
+  if (curWeek < 0) { tag.textContent = 'Starts ' + fmt(startDate); when.textContent = 'Week 1: ' + WEEKS[0].t + '.'; }
+  else if (curWeek >= NW) { tag.textContent = 'Plan complete'; when.textContent = 'Keep 2 problems a day and keep interviewing.'; }
   else { tag.textContent = 'Week ' + (curWeek + 1) + ' · day ' + (dayIdx % 7 + 1); when.textContent = todayD.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'}) + ' · ' + WEEKS[curWeek].t; }
-  DAILY.forEach((t, j) => list.append(box(`d-${todayISO}-${j}`, t)));
-  if (curWeek >= 0 && curWeek < 12) {
+  const st = solvedToday();
+  const h = document.createElement('h4'); h.textContent = `Today's problems · ${st.length} solved today`; h.style.marginTop = '0'; list.append(h);
+  st.forEach(p => list.append(prow(p)));
+  nextProblems(Math.max(0, 2 - st.length) || 1).forEach(p => list.append(prow(p)));
+  const h2 = document.createElement('h4'); h2.textContent = 'Daily habits'; list.append(h2);
+  const daily = curWeek >= STUDY_WEEKS ? DAILY_P2 : DAILY;
+  daily.slice(1).forEach((t, j) => list.append(box(`d-${todayISO}-${j + 1}`, t)));
+  if (curWeek >= 0 && curWeek < NW) {
     const open = WEEKS[curWeek].tasks.map((t, j) => [t, `w${curWeek}-${j}`]).filter(x => !state[x[1]]);
-    if (open.length) { const p = document.createElement('div'); p.className = 'note'; p.style.marginTop = '10px'; p.textContent = 'Still open this week:'; list.append(p); open.forEach(([t, id]) => list.append(box(id, t))); }
+    if (open.length) { const p = document.createElement('h4'); p.textContent = 'Still open this week'; list.append(p); open.forEach(([t, id]) => list.append(box(id, t))); }
   }
+}
+
+// Redo list
+function renderRedo(){
+  const el = document.getElementById('redo-list'); el.innerHTML = '';
+  const r = ALLP.filter(p => state['r-' + p[1]]);
+  if (!r.length) { el.innerHTML = '<p class="note" style="margin:0">Nothing to redo yet.</p>'; return; }
+  r.forEach(p => el.append(prow(p)));
 }
 
 // Questions
@@ -193,42 +276,44 @@ function renderQ(){
   qpanel.innerHTML = ''; QUESTIONS[qsel].forEach((q, j) => qpanel.append(box(`q-${qsel}-${j}`, q)));
 }
 
-// Final
 const finalEl = document.getElementById('final');
 FINAL.forEach((t, j) => finalEl.append(box(`f-${j}`, t)));
 
+// Streak: a day counts if 2+ problems were ticked that day (or the old daily DSA box was ticked)
+function solvedOn(k){ return ALLP.filter(p => state['p-' + p[1]] === k).length; }
+const dayOK = k => solvedOn(k) >= 2 || !!state[`d-${k}-0`];
 function streakDays(){
   let n = 0; const d = new Date(todayD);
-  if (!state[`d-${todayISO}-0`]) d.setDate(d.getDate() - 1);
-  while (true) { const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if (state[`d-${k}-0`]) { n++; d.setDate(d.getDate() - 1); } else break; }
+  if (!dayOK(todayISO)) d.setDate(d.getDate() - 1);
+  while (dayOK(isoOf(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 function renderStreak(){
   const el = document.getElementById('streak'); el.innerHTML = '';
   for (let i = 27; i >= 0; i--) {
     const d = new Date(todayD); d.setDate(d.getDate() - i);
-    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const c = [0,1,2].filter(j => state[`d-${k}-${j}`]).length;
-    const x = document.createElement('i'); x.className = (c === 3 ? 'on' : c ? 'half' : '') + (i === 0 ? ' today' : '');
-    x.title = `${fmt(d)}: ${c}/3`; el.append(x);
+    const k = isoOf(d), c = solvedOn(k);
+    const x = document.createElement('i'); x.className = (dayOK(k) ? 'on' : c ? 'half' : '') + (i === 0 ? ' today' : '');
+    x.title = `${fmt(d)}: ${c} problem${c === 1 ? '' : 's'}`; el.append(x);
   }
 }
 
 function refresh(){
-  document.querySelectorAll('details.week summary').forEach(sm => {
-    const i = +sm.dataset.i, ids = weekIds(i), dn = doneOf(ids), p = dn / ids.length;
-    const status = i === curWeek ? '<span class="tag">This week</span>' : (i < curWeek && dn < ids.length ? '<span class="tag warn">Catch up</span>' : (i < curWeek ? '<span class="tag past">Done</span>' : ''));
-    const ms = WEEKS[i].milestone ? `<span class="tag">◆ ${WEEKS[i].milestone}</span>` : '';
-    sm.innerHTML = `<span class="n">W${i + 1}</span>${ring(p)}<span class="ttl">${WEEKS[i].t} ${status}${ms}<small>${weekRange(i)}</small></span><span class="pct">${dn}/${ids.length}</span>`;
-  });
+  renderWeeks();
+  const pids = ALLP.map(p => 'p-' + p[1]), pd = doneOf(pids);
+  document.getElementById('s-lc').textContent = `${pd}/${pids.length}`;
+  document.getElementById('s-lc-bar').style.width = (100 * pd / pids.length) + '%';
+  const wk = Math.min(Math.max(curWeek, 0), NW - 1);
+  const target = curWeek >= NW ? ALLP.length - SQLP.length : PROBLEMS.slice(0, wk).flat().length + Math.ceil(PROBLEMS[wk].length * (dayIdx % 7 + 1) / 7);
+  document.getElementById('s-lc-s').textContent = curWeek < 0 ? 'from your list' : (pd >= target ? 'On track' : `${target - pd} behind this week's target`);
   const all = [...WEEKS.flatMap((_, i) => weekIds(i)), ...Object.keys(QUESTIONS).flatMap(k => QUESTIONS[k].map((_, j) => `q-${k}-${j}`)), ...FINAL.map((_, j) => `f-${j}`)];
-  const pct = Math.round(100 * doneOf(all) / all.length);
+  const pct = Math.round(100 * doneOf([...new Set(all)]) / new Set(all).size);
   document.getElementById('s-pct').textContent = pct + '%'; document.getElementById('s-bar').style.width = pct + '%';
-  if (curWeek >= 0 && curWeek < 12) { document.getElementById('s-week').textContent = `${doneOf(weekIds(curWeek))}/${WEEKS[curWeek].tasks.length}`; document.getElementById('s-week-s').textContent = `Week ${curWeek + 1}: ${WEEKS[curWeek].t}`; }
-  else { document.getElementById('s-week').textContent = curWeek < 0 ? 'Starts' : 'Done'; document.getElementById('s-week-s').textContent = curWeek < 0 ? fmt(startDate) : 'All 12 weeks'; }
+  if (curWeek >= 0 && curWeek < NW) { document.getElementById('s-week').textContent = `${doneOf(weekIds(curWeek))}/${weekIds(curWeek).length}`; document.getElementById('s-week-s').textContent = `Week ${curWeek + 1}: ${WEEKS[curWeek].t}`; }
+  else { document.getElementById('s-week').textContent = curWeek < 0 ? 'Starts' : 'Done'; document.getElementById('s-week-s').textContent = curWeek < 0 ? fmt(startDate) : 'All weeks'; }
   document.getElementById('s-streak').textContent = streakDays();
-  renderToday(); renderQ(); renderStreak();
-  document.querySelectorAll('#weeks .body').forEach((b, i) => b.querySelectorAll('input').forEach((c, j) => c.checked = !!state[`w${i}-${j}`]));
+  document.querySelectorAll('#phase span').forEach(s => s.classList.toggle('on', +s.dataset.p === (curWeek >= STUDY_WEEKS ? 1 : 0)));
+  renderToday(); renderQ(); renderStreak(); renderRedo();
   document.querySelectorAll('#final input').forEach((c, j) => c.checked = !!state[`f-${j}`]);
 }
 refresh();
