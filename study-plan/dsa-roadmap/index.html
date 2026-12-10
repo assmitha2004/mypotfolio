@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DSA Roadmap · Apple 64</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1b18;--muted:#6b6960;--line:#e4e2da;--accent:#0f5132;--accent-soft:#e3f1e8;--warn:#8a5300;--warn-soft:#fff4e0;--done:#9a978d;--r:14px;--font:"Geist",system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#ecebe5;--muted:#9c9a92;--line:#2e2d29;--accent:#6fcf97;--accent-soft:#1d3527;--warn:#f0b35a;--warn-soft:#3a2c14;--done:#6d6b64}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font:600 24px/1.2 var(--font);margin-top:4px}
+.stat .s{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.today{border:2px solid var(--accent)}
+.today h3{margin:0 0 2px;font-size:17px}
+.today .when{color:var(--muted);font-size:13px;margin-bottom:10px}
+.tag{display:inline-block;font:600 11px/1 var(--font);padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:6px;letter-spacing:.03em}
+.tag.past{background:var(--line);color:var(--muted)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;border-top:1px solid var(--line)}
+label.t:first-of-type{border-top:0}
+label.t input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+label.t input:checked{background:var(--accent);border-color:var(--accent)}
+label.t input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+label.t input:checked + span{color:var(--done);text-decoration:line-through}
+code{font:500 13px var(--mono);background:var(--bg);padding:1px 5px;border-radius:5px}
+details.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.week[open]{padding-bottom:8px}
+details.week.current{border:2px solid var(--accent)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 12px var(--mono);color:var(--muted);width:30px;flex:none}
+summary .ttl{flex:1;font-weight:600}
+summary .ttl small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+summary .pct{font:500 12px var(--mono);color:var(--muted)}
+details.week .body{padding:0 18px}
+.ring{width:34px;height:34px;flex:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:500 13.5px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{font:500 13px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer}
+.streak{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.streak i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.streak i.on{background:var(--accent)}
+.streak i.half{background:var(--accent);opacity:.4}
+.streak i.today{outline:2px solid var(--ink);outline-offset:1px}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+.stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}}
+.phase{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.phase span{font:500 12.5px var(--font);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.phase span.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+h4{font-size:13px;margin:14px 0 2px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.pr{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pr input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.pr input:checked{background:var(--accent);border-color:var(--accent)}
+.pr input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pr a{flex:1;color:var(--ink);text-decoration:none}
+.pr a:hover{text-decoration:underline}
+.pr.done a{color:var(--done);text-decoration:line-through}
+.d{font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;flex:none}
+.d.E{background:#e3f1e8;color:#0f5132}.d.M{background:#fff4e0;color:#8a5300}.d.H{background:#fde8e8;color:#9b1c1c}
+@media (prefers-color-scheme:dark){.d.E{background:#1d3527;color:#6fcf97}.d.M{background:#3a2c14;color:#f0b35a}.d.H{background:#3d1a1a;color:#f19999}}
+.redo{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 11.5px var(--font);padding:3px 7px;border-radius:7px;cursor:pointer}
+.redo.on{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.tabs.big{margin:30px 0 8px}
+.tabs.big button{font-size:14.5px;padding:9px 14px}
+.cmp{display:block;font-size:11.5px;color:var(--muted);text-decoration:none}
+.pr.done .cmp{text-decoration:none}
+.why{margin:2px 0 4px;font-size:14px}
+ul.out{margin:4px 0 6px;padding-left:20px;font-size:14px}
+ul.out li{margin:2px 0}
+.res a{display:inline-block;margin:2px 8px 2px 0;font-size:13.5px;color:var(--accent)}
+a.src{font-size:12.5px;color:var(--accent)}
+section[hidden]{display:none}
+.links{margin:-14px 0 18px;display:flex;gap:14px;flex-wrap:wrap}
+.links a{font-size:13.5px;color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters select,.filters input[type=search]{font:400 14px var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.filters input[type=search]{flex:1;min-width:160px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+
+.phase-h{margin:26px 0 4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.phase-h h2{margin:0}
+.phase-h span{font:500 12px var(--mono);color:var(--muted)}
+.road{position:relative;margin-left:14px;padding-left:18px;border-left:2px solid var(--line)}
+.road details.week{position:relative}
+.road details.week::before{content:"";position:absolute;left:-27px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.road details.week.done::before{background:var(--accent);border-color:var(--accent)}
+.road details.week.next::before{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.idea{margin:2px 0 8px;font-size:14px}
+.learn{font-size:13px;color:var(--muted);margin:0 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chips span{font:500 12px var(--font);padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.chips span.full{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.pr small.tp{display:block;font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DSA roadmap</h1>
+  <p class="sub">All 64 problems from your Apple list, grouped by topic, 4 problems a day, 16 days. Easy patterns first, hardest last. Progress is saved in this browser.</p>
+  <p class="links"><a href="../">Interview prep curriculum</a><a href="../foundations/">Foundations plan (12 weeks)</a><a href="https://leetcode.com/u/asmitha_gopichander/" target="_blank" rel="noopener">Your LeetCode</a></p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Day</div><div class="v" id="s-day">–</div><div class="s" id="s-day-s"></div></div>
+    <div class="stat"><div class="k">Problems</div><div class="v" id="s-p">0/64</div><div class="bar"><i id="s-p-bar" style="width:0"></i></div></div>
+    <div class="stat"><div class="k">Hard solved</div><div class="v" id="s-h">0/7</div></div>
+    <div class="stat"><div class="k">To redo</div><div class="v" id="s-r">0</div><div class="s">marked Redo</div></div>
+  </div>
+
+  <div class="card today" id="next-card">
+    <h3>Next up <span class="tag" id="next-tag"></span></h3>
+    <div class="when" id="next-when"></div>
+    <div id="next-list"></div>
+  </div>
+
+  <h2 style="margin-top:26px">Topic map</h2>
+  <p class="note">Every day's topic, in order. Green means all 4 solved.</p>
+  <div class="chips" id="chips"></div>
+
+  <div id="road"></div>
+
+  <h2>Redo list</h2>
+  <p class="note">Problems you marked Redo. Solve each again without help 1 day, 1 week and 3 weeks later, then un-mark it.</p>
+  <div class="card" id="redo-list"></div>
+
+  <h2>How to work through a day</h2>
+  <div class="card">
+    <ul class="out" style="margin:0">
+      <li>Read the day's key idea and watch the matching NeetCode topic (15 min). Then solve the 4 problems, about 25 minutes each.</li>
+      <li>20-minute rule: think for 20 minutes, read only a hint, think 10 more, then read the solution and code it again from scratch.</li>
+      <li>Write 3 lines per problem: pattern, key trick, complexity. Press Redo if you needed the solution.</li>
+      <li>At the end of each phase, re-solve 4 problems from it cold before moving on.</li>
+    </ul>
+  </div>
+
+  <div class="tools">
+    <button type="button" id="export">Export progress</button>
+    <button type="button" id="import">Import progress</button>
+    <input type="file" id="importfile" accept="application/json" hidden>
+  </div>
+  <footer>Progress lives in this browser only; use Export/Import to move it between devices. Problems and frequency order come from your attached Apple list (liquidslr/leetcode-company-wise-problems).</footer>
+</div>
+<script>
+const DATA = {"phases": [["Phase 1 · Foundations", "Days 1–4", "Arrays, hashing, two pointers, strings, math. Revision: re-solve 4 problems from this phase cold before Phase 2."], ["Phase 2 · Core patterns", "Days 5–8", "Sliding window, binary search, linked lists, stacks and recursion. Revision: re-solve 4 problems from this phase cold."], ["Phase 3 · Trees, graphs, heaps", "Days 9–12", "The most common medium and hard patterns. Revision: re-solve 4 problems from this phase cold."], ["Phase 4 · Greedy, DP, design", "Days 13–16", "The hardest part of the list. Revision: re-solve your Redo list cold."]], "days": [{"phase": 0, "title": "Arrays and hashing I", "idea": "Use a hash map to remember what you have already seen, so \"seen before?\" costs O(1) instead of a rescan.", "learn": "NeetCode: Arrays & Hashing", "probs": [["Two Sum", "two-sum", "E", "Array, Hash Table", "68.6"], ["Best Time to Buy and Sell Stock", "best-time-to-buy-and-sell-stock", "E", "Array, Dynamic Programming", "79.6"], ["Group Anagrams", "group-anagrams", "M", "Array, Hash Table, String, Sorting", "76.5"], ["Find All Lonely Numbers in the Array", "find-all-lonely-numbers-in-the-array", "M", "Array, Hash Table, Counting", "56.6"]]}, {"phase": 0, "title": "Arrays and hashing II", "idea": "Sets find sequences without sorting. A matrix is an array with (row, col) bookkeeping: be careful with boundaries.", "learn": "NeetCode: Arrays & Hashing, then matrix traversal", "probs": [["Longest Consecutive Sequence", "longest-consecutive-sequence", "M", "Array, Hash Table, Union-Find", "47.2"], ["Valid Sudoku", "valid-sudoku", "M", "Array, Hash Table, Matrix", "47.2"], ["Rotate Array", "rotate-array", "M", "Array, Math, Two Pointers", "56.6"], ["Spiral Matrix", "spiral-matrix", "M", "Array, Matrix, Simulation", "47.2"]]}, {"phase": 0, "title": "Two pointers and strings", "idea": "Two pointers: scan from both ends, or keep a slow \"write\" pointer behind a fast \"read\" pointer for in-place edits.", "learn": "NeetCode: Two Pointers", "probs": [["Valid Palindrome", "valid-palindrome", "E", "Two Pointers, String", "47.2"], ["Move Zeroes", "move-zeroes", "E", "Array, Two Pointers", "47.2"], ["Longest Common Prefix", "longest-common-prefix", "E", "Array, String, Trie", "76.5"], ["String Compression", "string-compression", "M", "Two Pointers, String", "56.6"]]}, {"phase": 0, "title": "Two pointers, math and bits", "idea": "Sort first, then walk two pointers (3Sum). For parsing, list the edge cases before coding. For Hamming distance, count bit by bit.", "learn": "NeetCode: Two Pointers and Bit Manipulation", "probs": [["3Sum", "3sum", "M", "Array, Two Pointers, Sorting", "68.6"], ["String to Integer (atoi)", "string-to-integer-atoi", "M", "String", "47.2"], ["Maximum Swap", "maximum-swap", "M", "Math, Greedy", "63.3"], ["Total Hamming Distance", "total-hamming-distance", "M", "Array, Math, Bit Manipulation", "63.3"]]}, {"phase": 1, "title": "Sliding window and prefix sums", "idea": "Sliding window: grow the right edge, shrink the left while the window is invalid. Prefix sums + a hash map count subarrays.", "learn": "NeetCode: Sliding Window; prefix sums", "probs": [["Longest Substring Without Repeating Characters", "longest-substring-without-repeating-characters", "M", "Hash Table, String, Sliding Window", "68.6"], ["Subarray Product Less Than K", "subarray-product-less-than-k", "M", "Array, Binary Search, Sliding Window, Prefix Sum", "72.9"], ["Subarray Sum Equals K", "subarray-sum-equals-k", "M", "Array, Hash Table, Prefix Sum", "56.6"], ["Random Pick with Weight", "random-pick-with-weight", "M", "Array, Math, Binary Search, Prefix Sum, Randomized", "47.2"]]}, {"phase": 1, "title": "Binary search", "idea": "Binary search works on any monotonic yes/no condition, not only sorted arrays. Versioned storage keyed by time is a binary search.", "learn": "NeetCode: Binary Search", "probs": [["Find First and Last Position of Element in Sorted Array", "find-first-and-last-position-of-element-in-sorted-array", "M", "Array, Binary Search", "56.6"], ["Find Peak Element", "find-peak-element", "M", "Array, Binary Search", "47.2"], ["Time Based Key-Value Store", "time-based-key-value-store", "M", "Hash Table, String, Binary Search, Design", "72.9"], ["Snapshot Array", "snapshot-array", "M", "Array, Hash Table, Binary Search, Design, Persistent Data Structure", "68.6"]]}, {"phase": 1, "title": "Linked lists and your first design problems", "idea": "Reverse by re-pointing. Reorder = find the middle, reverse the second half, merge. A hash map plus a doubly linked list gives O(1) LRU.", "learn": "NeetCode: Linked List", "probs": [["Reverse Linked List", "reverse-linked-list", "E", "Linked List, Recursion", "56.6"], ["Reorder List", "reorder-list", "M", "Linked List, Two Pointers, Stack, Recursion", "47.2"], ["LRU Cache", "lru-cache", "M", "Hash Table, Linked List, Design, Doubly-Linked List", "92.8"], ["Design HashMap", "design-hashmap", "E", "Array, Hash Table, Linked List, Design, Hash Function", "47.2"]]}, {"phase": 1, "title": "Stacks, recursion and parsing", "idea": "A stack handles nesting and \"most recent first\". Recursion handles nested data. When parsing, walk the input with an index.", "learn": "NeetCode: Stack", "probs": [["Basic Calculator II", "basic-calculator-ii", "M", "Math, String, Stack", "47.2"], ["Flatten Nested List Iterator", "flatten-nested-list-iterator", "M", "Stack, Tree, Depth-First Search, Design, Queue, Iterator", "47.2"], ["Convert Object to JSON String", "convert-object-to-json-string", "M", "", "47.2"], ["Parse Lisp Expression", "parse-lisp-expression", "H", "Hash Table, String, Stack, Recursion", "47.2"]]}, {"phase": 2, "title": "Trees and grid DFS", "idea": "Tree recursion: decide what each call returns. DFS on a grid is flood fill.", "learn": "NeetCode: Trees, Graphs (grid DFS)", "probs": [["Lowest Common Ancestor of a Binary Tree III", "lowest-common-ancestor-of-a-binary-tree-iii", "M", "Hash Table, Two Pointers, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor", "47.2"], ["Binary Search Tree to Greater Sum Tree", "binary-search-tree-to-greater-sum-tree", "M", "Tree, Depth-First Search, Binary Search Tree, Binary Tree", "47.2"], ["Construct Binary Tree from Preorder and Postorder Traversal", "construct-binary-tree-from-preorder-and-postorder-traversal", "M", "Array, Hash Table, Divide and Conquer, Tree, Binary Tree", "47.2"], ["Number of Islands", "number-of-islands", "M", "Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix", "56.6"]]}, {"phase": 2, "title": "Graphs", "idea": "BFS gives fewest steps, DFS finds components, topological sort orders dependencies, 2-colouring tests bipartite graphs.", "learn": "NeetCode: Graphs", "probs": [["Course Schedule", "course-schedule", "M", "Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph", "47.2"], ["Course Schedule II", "course-schedule-ii", "M", "Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort", "72.9"], ["Is Graph Bipartite?", "is-graph-bipartite", "M", "Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph", "56.6"], ["Word Ladder", "word-ladder", "H", "Hash Table, String, Breadth-First Search, Bidirectional Search", "76.5"]]}, {"phase": 2, "title": "Heaps", "idea": "A heap repeatedly gives the min or max in O(log n). Use it for top-K, and two heaps for a running median.", "learn": "NeetCode: Heap / Priority Queue", "probs": [["Last Stone Weight", "last-stone-weight", "E", "Array, Heap (Priority Queue)", "47.2"], ["Top K Frequent Elements", "top-k-frequent-elements", "M", "Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect", "47.2"], ["Task Scheduler", "task-scheduler", "M", "Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting", "56.6"], ["Find Median from Data Stream", "find-median-from-data-stream", "H", "Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream", "47.2"]]}, {"phase": 2, "title": "Intervals and hard heap problems", "idea": "Sort by start (or end), then sweep, often with a heap of active items. Merging k lists = a heap of list heads.", "learn": "NeetCode: Intervals and Heap", "probs": [["Merge Intervals", "merge-intervals", "M", "Array, Sorting, Quicksort", "87.1"], ["Meeting Rooms III", "meeting-rooms-iii", "H", "Array, Hash Table, Sorting, Heap (Priority Queue), Simulation", "68.6"], ["Minimum Cost to Hire K Workers", "minimum-cost-to-hire-k-workers", "H", "Array, Greedy, Sorting, Heap (Priority Queue)", "100.0"], ["Merge k Sorted Lists", "merge-k-sorted-lists", "H", "Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort", "47.2"]]}, {"phase": 3, "title": "Greedy and weighted graphs", "idea": "Greedy: take the locally best choice and be able to say why it can never hurt. Unit conversion is a graph walk that multiplies ratios.", "learn": "NeetCode: Greedy", "probs": [["Best Time to Buy and Sell Stock II", "best-time-to-buy-and-sell-stock-ii", "M", "Array, Dynamic Programming, Greedy", "56.6"], ["Jump Game", "jump-game", "M", "Array, Dynamic Programming, Greedy", "47.2"], ["Valid Parenthesis String", "valid-parenthesis-string", "M", "String, Dynamic Programming, Stack, Greedy, Bracket Sequences", "47.2"], ["Unit Conversion II", "unit-conversion-ii", "M", "Array, Math, Depth-First Search, Breadth-First Search, Graph Theory", "47.2"]]}, {"phase": 3, "title": "Dynamic programming I", "idea": "Write the state, the transition and the base case before any code. Grids and strings are 2D tables.", "learn": "NeetCode: 1-D and 2-D Dynamic Programming", "probs": [["House Robber", "house-robber", "M", "Array, Dynamic Programming", "68.6"], ["Minimum Path Sum", "minimum-path-sum", "M", "Array, Dynamic Programming, Matrix", "47.2"], ["Longest Common Subsequence", "longest-common-subsequence", "M", "String, Dynamic Programming, Longest Common Subsequence", "68.6"], ["Edit Distance", "edit-distance", "M", "String, Dynamic Programming", "47.2"]]}, {"phase": 3, "title": "Dynamic programming II and design warm-up", "idea": "Knapsack-style DP picks a subset to hit a target. Probability DP carries a value forward per move. Then design with a hash map for O(1) operations.", "learn": "NeetCode: 2-D DP; design problems", "probs": [["Last Stone Weight II", "last-stone-weight-ii", "M", "Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack", "72.9"], ["Knight Probability in Chessboard", "knight-probability-in-chessboard", "M", "Dynamic Programming", "47.2"], ["Insert Delete GetRandom O(1)", "insert-delete-getrandom-o1", "M", "Array, Hash Table, Math, Design, Randomized", "72.9"], ["Design Hit Counter", "design-hit-counter", "M", "Array, Binary Search, Design, Queue, Data Stream", "79.6"]]}, {"phase": 3, "title": "Design problems", "idea": "Choose data structures so every operation meets its target complexity. Heap + hash map + ordered set cover most of these.", "learn": "NeetCode: Design problems", "probs": [["Design Memory Allocator", "design-memory-allocator", "M", "Array, Hash Table, Design, Simulation", "63.3"], ["Design Task Manager", "design-task-manager", "M", "Hash Table, Design, Heap (Priority Queue), Ordered Set", "47.2"], ["Exam Room", "exam-room", "M", "Design, Heap (Priority Queue), Ordered Set", "47.2"], ["LFU Cache", "lfu-cache", "H", "Hash Table, Linked List, Design, Doubly-Linked List", "47.2"]]}]};
+const KEY = 'asmitha-dsa-roadmap-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const now = new Date();
+const todayISO = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+const LC = s => 'https://leetcode.com/problems/' + s + '/';
+const DL = {E: 'Easy', M: 'Med', H: 'Hard'};
+const doneOf = ids => ids.filter(id => state[id]).length;
+const pid = p => 'p-' + p[1];
+const ALL = DATA.days.flatMap(d => d.probs);
+const dayDone = d => d.probs.every(p => state[pid(p)]);
+
+function prow(p, showTopics){
+  const [title, slug, d, topics] = p;
+  const row = document.createElement('div'); row.className = 'pr' + (state[pid(p)] ? ' done' : '');
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!state[pid(p)]; c.setAttribute('aria-label', 'Solved ' + title);
+  c.addEventListener('change', () => { if (c.checked) state[pid(p)] = todayISO; else delete state[pid(p)]; save(); refresh(); });
+  const a = document.createElement('a'); a.href = LC(slug); a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
+  if (showTopics && topics) { const s = document.createElement('small'); s.className = 'tp'; s.textContent = topics; a.append(s); }
+  const b = document.createElement('span'); b.className = 'd ' + d; b.textContent = DL[d] || d;
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'redo' + (state['r-' + slug] ? ' on' : ''); r.textContent = 'Redo';
+  r.title = 'Mark if you needed the solution';
+  r.addEventListener('click', () => { if (state['r-' + slug]) delete state['r-' + slug]; else state['r-' + slug] = 1; save(); refresh(); });
+  row.append(c, a, b, r); return row;
+}
+function ring(p){ const C = 2 * Math.PI * 13; return '<svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - p) + '" transform="rotate(-90 17 17)"/></svg>'; }
+
+const nextIdx = () => { const i = DATA.days.findIndex(d => !dayDone(d)); return i; };
+const openState = {};
+function renderRoad(){
+  const el = document.getElementById('road');
+  el.querySelectorAll('details').forEach(d => openState[d.dataset.i] = d.open);
+  el.innerHTML = '';
+  const ni = nextIdx();
+  DATA.phases.forEach((ph, pi) => {
+    const idxs = DATA.days.map((d, i) => [d, i]).filter(x => x[0].phase === pi);
+    const ids = idxs.flatMap(x => x[0].probs.map(pid));
+    const h = document.createElement('div'); h.className = 'phase-h';
+    h.innerHTML = '<h2></h2><span></span>'; h.querySelector('h2').textContent = ph[0]; h.querySelector('span').textContent = ph[1] + ' · ' + doneOf(ids) + '/' + ids.length + ' solved';
+    el.append(h);
+    const note = document.createElement('p'); note.className = 'note'; note.textContent = ph[2]; el.append(note);
+    const road = document.createElement('div'); road.className = 'road';
+    idxs.forEach(([day, i]) => {
+      const pids = day.probs.map(pid), dn = doneOf(pids);
+      const d = document.createElement('details'); d.dataset.i = i;
+      d.className = 'week' + (dn === 4 ? ' done' : '') + (i === ni ? ' next' : '');
+      d.open = (i in openState) ? openState[i] : i === ni;
+      const tag = i === ni ? '<span class="tag">Next</span>' : (dn === 4 ? '<span class="tag past">Done</span>' : '');
+      const sm = document.createElement('summary');
+      sm.innerHTML = '<span class="n">D' + (i + 1) + '</span>' + ring(dn / 4) + '<span class="ttl"></span><span class="pct">' + dn + '/4</span>';
+      const ttl = sm.querySelector('.ttl'); ttl.textContent = day.title + ' '; ttl.insertAdjacentHTML('beforeend', tag);
+      const sub = document.createElement('small'); sub.textContent = day.probs.map(p => DL[p[2]]).join(' · '); ttl.append(sub);
+      d.append(sm);
+      const b = document.createElement('div'); b.className = 'body';
+      const idea = document.createElement('p'); idea.className = 'idea'; idea.textContent = day.idea; b.append(idea);
+      const ln = document.createElement('p'); ln.className = 'learn'; ln.textContent = 'Learn first: ' + day.learn; b.append(ln);
+      day.probs.forEach(p => b.append(prow(p, true)));
+      d.append(b); road.append(d);
+    });
+    el.append(road);
+  });
+}
+function renderNext(){
+  const list = document.getElementById('next-list'); list.innerHTML = '';
+  const i = nextIdx();
+  const tag = document.getElementById('next-tag'), when = document.getElementById('next-when');
+  if (i < 0) { tag.textContent = 'All done'; when.textContent = 'All 64 solved. Re-solve your Redo list, then do mocks.'; return; }
+  const day = DATA.days[i];
+  tag.textContent = 'Day ' + (i + 1) + ' of 16'; when.textContent = day.title + ' · ' + day.idea;
+  day.probs.forEach(p => list.append(prow(p, false)));
+}
+function renderChips(){
+  const el = document.getElementById('chips'); el.innerHTML = '';
+  DATA.days.forEach((d, i) => { const s = document.createElement('span'); s.className = dayDone(d) ? 'full' : ''; s.textContent = (i + 1) + ' · ' + d.title; el.append(s); });
+}
+function renderRedo(){
+  const el = document.getElementById('redo-list'); el.innerHTML = '';
+  const r = ALL.filter(p => state['r-' + p[1]]);
+  if (!r.length) { el.innerHTML = '<p class="note" style="margin:0">Nothing to redo yet.</p>'; return; }
+  r.forEach(p => el.append(prow(p, false)));
+}
+function refresh(){
+  renderRoad(); renderNext(); renderChips(); renderRedo();
+  const pd = doneOf(ALL.map(pid));
+  const ni = nextIdx();
+  document.getElementById('s-day').textContent = ni < 0 ? 'Done' : (ni + 1) + '/16';
+  document.getElementById('s-day-s').textContent = ni < 0 ? 'All days complete' : DATA.days[ni].title;
+  document.getElementById('s-p').textContent = pd + '/' + ALL.length;
+  document.getElementById('s-p-bar').style.width = (100 * pd / ALL.length) + '%';
+  const hard = ALL.filter(p => p[2] === 'H');
+  document.getElementById('s-h').textContent = doneOf(hard.map(pid)) + '/' + hard.length;
+  document.getElementById('s-r').textContent = ALL.filter(p => state['r-' + p[1]]).length;
+}
+document.getElementById('export').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type: 'application/json'}));
+  a.download = 'dsa-roadmap-progress.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+const imp = document.getElementById('importfile');
+document.getElementById('import').onclick = () => imp.click();
+imp.onchange = () => { const f = imp.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const o = JSON.parse(r.result); if (o && typeof o === 'object') { state = o; save(); refresh(); } } catch (e) { alert('That file is not a valid progress export.'); } };
+  r.readAsText(f); };
+refresh();
+</script>
+</body>
+</html>
