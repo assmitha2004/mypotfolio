@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Foundations Plan · 12 weeks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1b18;--muted:#6b6960;--line:#e4e2da;--accent:#0f5132;--accent-soft:#e3f1e8;--warn:#8a5300;--warn-soft:#fff4e0;--done:#9a978d;--r:14px;--font:"Geist",system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1e1e1b;--ink:#ecebe5;--muted:#9c9a92;--line:#2e2d29;--accent:#6fcf97;--accent-soft:#1d3527;--warn:#f0b35a;--warn-soft:#3a2c14;--done:#6d6b64}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font:600 24px/1.2 var(--font);margin-top:4px}
+.stat .s{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.today{border:2px solid var(--accent)}
+.today h3{margin:0 0 2px;font-size:17px}
+.today .when{color:var(--muted);font-size:13px;margin-bottom:10px}
+.tag{display:inline-block;font:600 11px/1 var(--font);padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:6px;letter-spacing:.03em}
+.tag.past{background:var(--line);color:var(--muted)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;border-top:1px solid var(--line)}
+label.t:first-of-type{border-top:0}
+label.t input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+label.t input:checked{background:var(--accent);border-color:var(--accent)}
+label.t input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+label.t input:checked + span{color:var(--done);text-decoration:line-through}
+code{font:500 13px var(--mono);background:var(--bg);padding:1px 5px;border-radius:5px}
+details.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.week[open]{padding-bottom:8px}
+details.week.current{border:2px solid var(--accent)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 12px var(--mono);color:var(--muted);width:30px;flex:none}
+summary .ttl{flex:1;font-weight:600}
+summary .ttl small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+summary .pct{font:500 12px var(--mono);color:var(--muted)}
+details.week .body{padding:0 18px}
+.ring{width:34px;height:34px;flex:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:500 13.5px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{font:500 13px var(--font);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer}
+.streak{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.streak i{width:14px;height:14px;border-radius:4px;background:var(--line)}
+.streak i.on{background:var(--accent)}
+.streak i.half{background:var(--accent);opacity:.4}
+.streak i.today{outline:2px solid var(--ink);outline-offset:1px}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+.stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}}
+.phase{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.phase span{font:500 12.5px var(--font);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.phase span.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+h4{font-size:13px;margin:14px 0 2px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.pr{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pr input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--muted);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.pr input:checked{background:var(--accent);border-color:var(--accent)}
+.pr input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.pr a{flex:1;color:var(--ink);text-decoration:none}
+.pr a:hover{text-decoration:underline}
+.pr.done a{color:var(--done);text-decoration:line-through}
+.d{font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;flex:none}
+.d.E{background:#e3f1e8;color:#0f5132}.d.M{background:#fff4e0;color:#8a5300}.d.H{background:#fde8e8;color:#9b1c1c}
+@media (prefers-color-scheme:dark){.d.E{background:#1d3527;color:#6fcf97}.d.M{background:#3a2c14;color:#f0b35a}.d.H{background:#3d1a1a;color:#f19999}}
+.redo{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 11.5px var(--font);padding:3px 7px;border-radius:7px;cursor:pointer}
+.redo.on{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.tabs.big{margin:30px 0 8px}
+.tabs.big button{font-size:14.5px;padding:9px 14px}
+.cmp{display:block;font-size:11.5px;color:var(--muted);text-decoration:none}
+.pr.done .cmp{text-decoration:none}
+.why{margin:2px 0 4px;font-size:14px}
+ul.out{margin:4px 0 6px;padding-left:20px;font-size:14px}
+ul.out li{margin:2px 0}
+.res a{display:inline-block;margin:2px 8px 2px 0;font-size:13.5px;color:var(--accent)}
+a.src{font-size:12.5px;color:var(--accent)}
+section[hidden]{display:none}
+.links{margin:-14px 0 18px;display:flex;gap:14px;flex-wrap:wrap}
+.links a{font-size:13.5px;color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters select,.filters input[type=search]{font:400 14px var(--font);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.filters input[type=search]{flex:1;min-width:160px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+
+.rest{opacity:.85}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px}
+.dayh b{font-size:14px}
+.dayh span{font-size:12px;color:var(--muted)}
+.lbl{font:600 11.5px var(--mono);color:var(--accent);margin-right:6px}
+.goal{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Foundations plan</h1>
+  <p class="sub">12 weeks from basics to interview-ready, 11 Dec 2026 → 7 Mar 2027. 2 hours Monday to Friday, Saturday rest, a full day on Sunday. Progress is saved in this browser.</p>
+  <p class="links"><a href="../">Interview prep curriculum</a><a href="https://github.com/assmitha2004/practice/blob/main/STUDY_PLAN.md" target="_blank" rel="noopener">Plan as a document</a><a href="https://github.com/liquidslr/leetcode-company-wise-problems/blob/main/Apple/2.%20Three%20Months.csv" target="_blank" rel="noopener">Apple problem list</a></p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">This week</div><div class="v" id="s-week">–</div><div class="s" id="s-week-s"></div></div>
+    <div class="stat"><div class="k">Apple problems</div><div class="v" id="s-ap">0/26</div><div class="bar"><i id="s-ap-bar" style="width:0"></i></div></div>
+    <div class="stat"><div class="k">Overall</div><div class="v" id="s-pct">0%</div><div class="bar"><i id="s-bar" style="width:0"></i></div></div>
+    <div class="stat"><div class="k">Study streak</div><div class="v" id="s-streak">0</div><div class="s">days fully done</div></div>
+  </div>
+
+  <div class="card today" id="today-card">
+    <h3>Today <span class="tag" id="today-tag"></span></h3>
+    <div class="when" id="today-when"></div>
+    <div id="today-list"></div>
+  </div>
+
+  <div class="tabs big" role="tablist" id="viewtabs">
+    <button type="button" role="tab" data-v="weeks">Week by week</button>
+    <button type="button" role="tab" data-v="apple">Apple problems</button>
+    <button type="button" role="tab" data-v="resume">Resume questions</button>
+    <button type="button" role="tab" data-v="method">How to study</button>
+  </div>
+
+  <section id="v-weeks"><div id="weeks"></div></section>
+  <section id="v-apple" hidden>
+    <p class="note">The 26 problems from the Apple three-month list, placed by pattern. Tick when solved. Press <b>Redo</b> if you needed the solution, then re-solve cold after 1 day, 1 week and 3 weeks.</p>
+    <div id="apple"></div>
+  </section>
+  <section id="v-resume" hidden>
+    <p class="note">Tick a question only when you can answer it out loud in under 2 minutes, without notes.</p>
+    <div class="tabs" role="tablist" id="qtabs"></div>
+    <div class="card" id="qpanel"></div>
+  </section>
+  <section id="v-method" hidden><div id="method"></div></section>
+
+  <div class="tools">
+    <button type="button" id="export">Export progress</button>
+    <button type="button" id="import">Import progress</button>
+    <input type="file" id="importfile" accept="application/json" hidden>
+  </div>
+  <footer>Progress lives in this browser only; use Export/Import to move it between devices. Apple problems come from liquidslr/leetcode-company-wise-problems.</footer>
+</div>
+<script>
+const DATA = {"weeks": [{"n": 0, "title": "Setup and diagnostic", "goal": "Get set up and measure your starting level.", "start": "2026-12-11", "end": "2026-12-13"}, {"n": 1, "title": "Arrays, hashing, how a computer runs code", "goal": "Be fluent with C++ STL (vector, unordered_map, set, sort) and Big-O.", "start": "2026-12-14", "end": "2026-12-20"}, {"n": 2, "title": "Sliding window, linked lists, concurrency basics", "goal": "Recognise sliding window and linked-list patterns; understand what a race condition is.", "start": "2026-12-21", "end": "2026-12-27"}, {"n": 3, "title": "Binary search, design data structures, SQL", "goal": "Code LRU Cache from scratch; write basic SQL joins.", "start": "2026-12-28", "end": "2027-01-03"}, {"n": 4, "title": "Trees, heaps, isolation levels, Python starts", "goal": "Comfortable with recursion on trees; know the four isolation anomalies.", "start": "2027-01-04", "end": "2027-01-10"}, {"n": 5, "title": "Graphs, networking, how LLMs work", "goal": "BFS/DFS/topological sort without looking; explain what an LLM is.", "start": "2027-01-11", "end": "2027-01-17"}, {"n": 6, "title": "Heap + greedy (hard), C++ depth, queues", "goal": "Attempt hard problems without panic; know C++ interview basics; structured LLM output.", "start": "2027-01-18", "end": "2027-01-24"}, {"n": 7, "title": "Dynamic programming 1, embeddings, first case studies", "goal": "Write state → transition → base case for any 1D DP problem.", "start": "2027-01-25", "end": "2027-01-31"}, {"n": 8, "title": "Dynamic programming 2, RAG", "goal": "Handle 2D DP and knapsack; build a mini RAG.", "start": "2027-02-01", "end": "2027-02-07"}, {"n": 9, "title": "Remaining patterns, LLM evaluation, repair weak spots", "goal": "No topic on your list below 3/5.", "start": "2027-02-08", "end": "2027-02-14"}, {"n": 10, "title": "Full Apple mock week", "goal": "Solve Apple problems cold, out loud, under time.", "start": "2027-02-15", "end": "2027-02-21"}, {"n": 11, "title": "Mixed interview loops", "goal": "Practise with a real person; start applying.", "start": "2027-02-22", "end": "2027-02-28"}, {"n": 12, "title": "Final polish", "goal": "Be ready for a full interview loop.", "start": "2027-03-01", "end": "2027-03-07"}], "days": [{"date": "2026-12-11", "wk": 0, "dn": "Fri", "tasks": [["Setup · 60 min", "Install a C++ compiler/IDE, create your notes repo, set up Anki or a notes file"], ["Practice · 55 min", "Solve 2 easy problems with the 20-minute rule to feel your starting level"], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-12", "wk": 0, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2026-12-13", "wk": 0, "dn": "Sun", "tasks": [["Diagnostic · 2 h", "Timed: 4 Apple problems (2 easy, 2 medium). Note where you get stuck"], ["Self-rating · 30 min", "Rate yourself 1–5: arrays/hashing, trees, graphs, DP, SQL, OS, networks, system design, Python, LLM basics"], ["Reading · 3 h", "Read the PayLedger README top to bottom and draw the system on paper"], ["Plan · 1.5 h", "List your 3 weakest topics; these decide where you spend extra time later"]], "rest": false}, {"date": "2026-12-14", "wk": 1, "dn": "Mon", "tasks": [["Learn · 60 min", "Big-O, arrays and hash maps (NeetCode: Arrays & Hashing)"], ["Do · 55 min", "Solve: Best Time to Buy and Sell Stock, Group Anagrams. Use the 20-minute rule."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-15", "wk": 1, "dn": "Tue", "tasks": [["Learn · 60 min", "Two pointers pattern"], ["Do · 55 min", "Solve: 3Sum, Rotate Array, String Compression."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-16", "wk": 1, "dn": "Wed", "tasks": [["Learn · 60 min", "CS: how a program runs: CPU, memory, stack vs heap, process vs thread (CS50 or OSTEP intro)"], ["Do · 55 min", "Make 3 flashcards. Explain stack vs heap out loud."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-17", "wk": 1, "dn": "Thu", "tasks": [["Learn · 60 min", "System design: what happens when you type a URL (DNS, TCP, TLS, HTTP)"], ["Do · 55 min", "Draw the whole journey on paper from memory."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-18", "wk": 1, "dn": "Fri", "tasks": [["Learn · 60 min", "Read PayLedger: folder structure and README"], ["Do · 55 min", "Install Node, run PayLedger locally, list every file and what it does."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-19", "wk": 1, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2026-12-20", "wk": 1, "dn": "Sun", "tasks": [["Mock · 2 h", "Solve Longest Common Prefix + 1 new timed medium; redo Mon/Tue problems cold"], ["Build · 2 h", "Finish the PayLedger file map; draw the system on paper"], ["System design · 1.5 h", "Re-draw the URL journey from memory; mark where a cache and a load balancer would sit"], ["Resume · 1 h", "PayLedger: what problem does it solve and for whom? Say it in 2 minutes"], ["Review · 30 min", "Tick what you finished, write 3 things learned and 3 still unclear"]], "rest": false}, {"date": "2026-12-21", "wk": 2, "dn": "Mon", "tasks": [["Learn · 60 min", "Sliding window pattern (NeetCode)"], ["Do · 55 min", "Solve: Longest Substring Without Repeating Characters, Subarray Product Less Than K."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-22", "wk": 2, "dn": "Tue", "tasks": [["Learn · 60 min", "Linked lists and intervals"], ["Do · 55 min", "Solve: Reverse Linked List, Merge Intervals, Insert Delete GetRandom O(1)."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-23", "wk": 2, "dn": "Wed", "tasks": [["Learn · 60 min", "OS: threads, race conditions, locks, deadlock (OSTEP concurrency intro)"], ["Do · 55 min", "Write a 5-line race condition example and explain it."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-24", "wk": 2, "dn": "Thu", "tasks": [["Learn · 60 min", "REST APIs, status codes, auth: sessions vs JWT"], ["Do · 55 min", "List PayLedger endpoints and the status code each returns."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-25", "wk": 2, "dn": "Fri", "tasks": [["Learn · 60 min", "Tutorial: Express + SQLite notes CRUD API"], ["Do · 55 min", "Type it by hand (no pasting). Test it with curl."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-26", "wk": 2, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2026-12-27", "wk": 2, "dn": "Sun", "tasks": [["Mock · 2 h", "2 timed mediums on sliding window"], ["Build · 2 h", "Extend the notes API: add delete and input validation"], ["System design · 1.5 h", "REST design: sketch the API for a to-do app"], ["Resume · 1 h", "PayLedger part 1: double-entry ledger and why integer paise. Write a one-page explanation in your own words"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2026-12-28", "wk": 3, "dn": "Mon", "tasks": [["Learn · 60 min", "Binary search and prefix sums"], ["Do · 55 min", "Solve: Random Pick with Weight + 2 binary-search extras."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-29", "wk": 3, "dn": "Tue", "tasks": [["Learn · 60 min", "Design data structures: hash map + doubly linked list"], ["Do · 55 min", "Solve: LRU Cache, Time Based Key-Value Store, Snapshot Array."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-30", "wk": 3, "dn": "Wed", "tasks": [["Learn · 60 min", "DBMS: SQLBolt lessons, joins, keys, normalization"], ["Do · 55 min", "Finish SQLBolt. Write 5 joins on your PayLedger schema."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2026-12-31", "wk": 3, "dn": "Thu", "tasks": [["Learn · 60 min", "Caching: cache-aside, write-through, eviction, CDN"], ["Do · 55 min", "Explain how your LRU Cache is an eviction policy."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-01", "wk": 3, "dn": "Fri", "tasks": [["Learn · 60 min", "Indexes and the B-tree (Use The Index, Luke: first chapters)"], ["Do · 55 min", "Add indexes to your API tables; compare EXPLAIN before and after."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-02", "wk": 3, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-01-03", "wk": 3, "dn": "Sun", "tasks": [["Mock · 2 h", "2 timed mediums + redo LRU Cache cold"], ["Build · 2 h", "Add tables and indexes to the notes API"], ["System design · 1.5 h", "Caching case: where would you cache in PayLedger?"], ["Resume · 1 h", "PayLedger part 2: ACID, transactions, row-level locking, idempotency keys. Why does a fixed lock order prevent deadlock?"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-01-04", "wk": 4, "dn": "Mon", "tasks": [["Learn · 60 min", "Tree traversal, recursion, BST"], ["Do · 55 min", "Solve: Binary Search Tree to Greater Sum Tree + 2 tree extras."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-05", "wk": 4, "dn": "Tue", "tasks": [["Learn · 60 min", "Heaps and priority queues"], ["Do · 55 min", "Solve: Lowest Common Ancestor III, Last Stone Weight."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-06", "wk": 4, "dn": "Wed", "tasks": [["Learn · 60 min", "DBMS: isolation levels, dirty/non-repeatable/phantom reads, MVCC, deadlocks"], ["Do · 55 min", "Flashcards: one anomaly per isolation level."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-07", "wk": 4, "dn": "Thu", "tasks": [["Learn · 60 min", "Load balancer, horizontal vs vertical scaling, stateless servers, DB replication"], ["Do · 55 min", "Draw a 3-tier app that survives one server dying."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-08", "wk": 4, "dn": "Fri", "tasks": [["Learn · 60 min", "Python basics: Automate the Boring Stuff ch. 1–5"], ["Do · 55 min", "1 hour of exercises."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-09", "wk": 4, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-01-10", "wk": 4, "dn": "Sun", "tasks": [["Mock · 2 h", "Timed mock: 1 tree + 1 heap problem"], ["Build · 2 h", "Python ch. 6–9 exercises"], ["System design · 1.5 h", "Scaling case: take your notes API from 1 to 100,000 users"], ["Resume · 1 h", "PayLedger part 3: re-run the 50-concurrent-transfers test, then remove the lock on purpose and see what breaks"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-01-11", "wk": 5, "dn": "Mon", "tasks": [["Learn · 60 min", "BFS and DFS on grids"], ["Do · 55 min", "Solve: Number of Islands + 1 extra grid problem."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-12", "wk": 5, "dn": "Tue", "tasks": [["Learn · 60 min", "Topological sort and BFS shortest path"], ["Do · 55 min", "Solve: Course Schedule II, Word Ladder."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-13", "wk": 5, "dn": "Wed", "tasks": [["Learn · 60 min", "Networks: TCP vs UDP, HTTP/1.1 vs 2, HTTPS/TLS, DNS"], ["Do · 55 min", "Explain the TLS handshake in 5 sentences."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-14", "wk": 5, "dn": "Thu", "tasks": [["Learn · 60 min", "Sharding, consistent hashing, CAP theorem, SQL vs NoSQL"], ["Do · 55 min", "Write when you would pick SQL vs NoSQL for Voice Khata."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-15", "wk": 5, "dn": "Fri", "tasks": [["Learn · 60 min", "LLM 1: Karpathy \"Intro to Large Language Models\""], ["Do · 55 min", "Explain out loud: token, embedding, next-token prediction."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-16", "wk": 5, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-01-17", "wk": 5, "dn": "Sun", "tasks": [["Mock · 2 h", "Timed graph mock: 2 problems"], ["Build · 2 h", "Call an LLM API from Python (docs.claude.com quickstart). Change the prompt and compare outputs"], ["System design · 1.5 h", "Sharding case: split a users table across 4 databases"], ["Resume · 1 h", "Barclays dashboard: how did Node talk to Jira? What did the Weekly Focus view show?"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-01-18", "wk": 6, "dn": "Mon", "tasks": [["Learn · 60 min", "Greedy and intervals"], ["Do · 55 min", "Solve: Meeting Rooms III."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-19", "wk": 6, "dn": "Tue", "tasks": [["Learn · 60 min", "Hard problem practice"], ["Do · 55 min", "Minimum Cost to Hire K Workers: 30 min alone, then read the editorial. Re-solve tomorrow."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-20", "wk": 6, "dn": "Wed", "tasks": [["Learn · 60 min", "C++ depth: RAII, smart pointers, virtual functions, vector vs list, STL internals"], ["Do · 55 min", "Write notes for 5 likely C++ interview questions."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-21", "wk": 6, "dn": "Thu", "tasks": [["Learn · 60 min", "Message queues (Kafka/RabbitMQ idea), async jobs, retries, idempotency"], ["Do · 55 min", "Sketch an email-sending service that uses a queue."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-22", "wk": 6, "dn": "Fri", "tasks": [["Learn · 60 min", "LLM 2: prompts, system prompts, structured JSON output, tool use"], ["Do · 55 min", "Build a script that turns a messy sentence into JSON."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-23", "wk": 6, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-01-24", "wk": 6, "dn": "Sun", "tasks": [["Mock · 2 h", "Re-solve Minimum Cost to Hire K Workers cold + 1 new hard"], ["Build · 2 h", "Add validation to the JSON script; reject bad output"], ["System design · 1.5 h", "Queue case: the async part of a notification system"], ["Resume · 1 h", "Voice Khata part 1: read the code end to end, draw speech → text → LLM → entry → confirm → ledger"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-01-25", "wk": 7, "dn": "Mon", "tasks": [["Learn · 60 min", "DP intro: state, transition, base case"], ["Do · 55 min", "Solve: House Robber, Climbing Stairs, Coin Change."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-26", "wk": 7, "dn": "Tue", "tasks": [["Learn · 60 min", "More 1D DP"], ["Do · 55 min", "Solve 3 more 1D DP problems and re-solve 3 older problems cold."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-27", "wk": 7, "dn": "Wed", "tasks": [["Learn · 60 min", "OS memory: virtual memory, paging, caches"], ["Do · 55 min", "Flashcards: page fault, TLB, LRU page replacement."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-28", "wk": 7, "dn": "Thu", "tasks": [["Learn · 60 min", "System design case: URL shortener (requirements → estimates → API → schema → scale)"], ["Do · 55 min", "Draw it, then explain it aloud in 10 minutes."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-29", "wk": 7, "dn": "Fri", "tasks": [["Learn · 60 min", "LLM 3: embeddings and vector similarity"], ["Do · 55 min", "Build semantic search over 50 of your own notes."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-01-30", "wk": 7, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-01-31", "wk": 7, "dn": "Sun", "tasks": [["Mock · 2 h", "Timed DP mock: 2 problems"], ["Build · 2 h", "Polish semantic search: show top-3 results with scores"], ["System design · 1.5 h", "Rate limiter case (token bucket vs sliding window)"], ["Resume · 1 h", "Voice Khata part 2: why an append-only ledger and idempotency keys"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-02-01", "wk": 8, "dn": "Mon", "tasks": [["Learn · 60 min", "2D DP"], ["Do · 55 min", "Solve: Longest Common Subsequence + 1 extra 2D DP."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-02", "wk": 8, "dn": "Tue", "tasks": [["Learn · 60 min", "Knapsack pattern"], ["Do · 55 min", "Solve: Last Stone Weight II + 2 more knapsack problems."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-03", "wk": 8, "dn": "Wed", "tasks": [["Learn · 60 min", "Rapid revision: DBMS, OS, networks flashcards"], ["Do · 55 min", "Fill every gap you find."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-04", "wk": 8, "dn": "Thu", "tasks": [["Learn · 60 min", "System design case: chat / notification system"], ["Do · 55 min", "Draw it and list 3 bottlenecks."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-05", "wk": 8, "dn": "Fri", "tasks": [["Learn · 60 min", "LLM 4: RAG: chunking, BM25 vs embeddings, reranking, citations"], ["Do · 55 min", "Build a mini-RAG over your notes."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-06", "wk": 8, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-02-07", "wk": 8, "dn": "Sun", "tasks": [["Mock · 2 h", "Timed DP mock + redo 2 old problems cold"], ["Build · 2 h", "Add a citation check to your mini-RAG: drop answers not backed by retrieved text"], ["System design · 1.5 h", "Re-explain the chat design in 10 minutes, no notes"], ["Resume · 1 h", "Kural RAG: why keyword + embeddings + reranker beat any one alone; what does top-5 recall mean?"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-02-08", "wk": 9, "dn": "Mon", "tasks": [["Learn · 60 min", "Tries, union-find, backtracking"], ["Do · 55 min", "One problem of each pattern."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-09", "wk": 9, "dn": "Tue", "tasks": [["Learn · 60 min", "Repair day"], ["Do · 55 min", "Re-solve every Apple problem you failed or needed hints for."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-10", "wk": 9, "dn": "Wed", "tasks": [["Learn · 60 min", "C++ and OOP: SOLID, 3 design patterns, class design"], ["Do · 55 min", "Code a parking lot and an LRU cache as classes."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-11", "wk": 9, "dn": "Thu", "tasks": [["Learn · 60 min", "System design case: news feed; monitoring, logging, metrics"], ["Do · 55 min", "Draw the feed design and list the metrics you would monitor."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-12", "wk": 9, "dn": "Fri", "tasks": [["Learn · 60 min", "LLM 5: evaluation (test sets, recall@k), hallucination, guardrails"], ["Do · 55 min", "Re-read how Voice Khata rejects amounts never spoken. Write 5 test cases."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-13", "wk": 9, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-02-14", "wk": 9, "dn": "Sun", "tasks": [["Mock · 2 h", "Timed mixed mock: 3 problems"], ["Build · 2 h", "Add an evaluation script (recall@k) to your mini-RAG"], ["System design · 1.5 h", "Wallet / payments system: PayLedger at scale"], ["Resume · 1 h", "Re-answer every PayLedger question without notes"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-02-15", "wk": 10, "dn": "Mon", "tasks": [["Learn · 60 min", "Apple mock: 2 problems cold, out loud, 45 min each"], ["Do · 55 min", "Solve: LRU Cache, Merge Intervals. Then 30 min reviewing mistakes and updating your Redo list."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-16", "wk": 10, "dn": "Tue", "tasks": [["Learn · 60 min", "Apple mock: 2 problems cold, out loud, 45 min each"], ["Do · 55 min", "Solve: Number of Islands, 3Sum. Then 30 min reviewing mistakes and updating your Redo list."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-17", "wk": 10, "dn": "Wed", "tasks": [["Learn · 60 min", "Apple mock: 2 problems cold, out loud, 45 min each"], ["Do · 55 min", "Solve: Word Ladder, House Robber. Then 30 min reviewing mistakes and updating your Redo list."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-18", "wk": 10, "dn": "Thu", "tasks": [["Learn · 60 min", "Apple mock: 2 problems cold, out loud, 45 min each"], ["Do · 55 min", "Solve: Course Schedule II, Longest Common Subsequence. Then 30 min reviewing mistakes and updating your Redo list."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-19", "wk": 10, "dn": "Fri", "tasks": [["Learn · 60 min", "Apple mock: 2 problems cold, out loud, 45 min each"], ["Do · 55 min", "Solve: Meeting Rooms III, Group Anagrams. Then 30 min reviewing mistakes and updating your Redo list."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-20", "wk": 10, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-02-21", "wk": 10, "dn": "Sun", "tasks": [["Mock · 2 h", "System design mock 1: 45 min, timed, explained aloud"], ["Build · 2 h", "Write up what you missed in mock 1"], ["System design · 1.5 h", "Redo the weakest system design from the last 4 weeks"], ["Resume · 1 h", "Write 5 STAR stories: Barclays dashboard, C-DAC BOSS site, PayLedger concurrency, a conflict, a failure"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-02-22", "wk": 11, "dn": "Mon", "tasks": [["Learn · 60 min", "Mock coding interview with a person (Pramp or a friend)"], ["Do · 55 min", "Write down the feedback and fix the top 2 issues."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-23", "wk": 11, "dn": "Tue", "tasks": [["Learn · 60 min", "Finish the remaining Apple problems cold"], ["Do · 55 min", "Anything not done in week 10 goes here."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-24", "wk": 11, "dn": "Wed", "tasks": [["Learn · 60 min", "Low-level design problem"], ["Do · 55 min", "Design and code a small system (e.g. parking lot) in 90 min."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-25", "wk": 11, "dn": "Thu", "tasks": [["Learn · 60 min", "System design mock 2"], ["Do · 55 min", "Timed, aloud, 45 min. Write down what you missed."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-26", "wk": 11, "dn": "Fri", "tasks": [["Learn · 60 min", "Resume line-by-line review"], ["Do · 55 min", "For each bullet say what, why, how, number, what broke. Fix any number you cannot justify."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-02-27", "wk": 11, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-02-28", "wk": 11, "dn": "Sun", "tasks": [["Mock · 2 h", "3 timed coding problems"], ["Build · 2 h", "Apply to 5 roles"], ["System design · 1.5 h", "Behavioural practice: tell your STAR stories aloud"], ["Resume · 1 h", "Re-answer the resume questions you ticked least"], ["Review · 30 min", "Weekly review"]], "rest": false}, {"date": "2027-03-01", "wk": 12, "dn": "Mon", "tasks": [["Learn · 60 min", "Weakest topic #1 (from your tracker)"], ["Do · 55 min", "Targeted practice for 55 min."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-03-02", "wk": 12, "dn": "Tue", "tasks": [["Learn · 60 min", "Weakest topic #2"], ["Do · 55 min", "Targeted practice for 55 min."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-03-03", "wk": 12, "dn": "Wed", "tasks": [["Learn · 60 min", "Weakest topic #3"], ["Do · 55 min", "Targeted practice for 55 min."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-03-04", "wk": 12, "dn": "Thu", "tasks": [["Learn · 60 min", "Mixed revision"], ["Do · 55 min", "Redo list: re-solve cold."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-03-05", "wk": 12, "dn": "Fri", "tasks": [["Learn · 60 min", "Final resume and GitHub README polish"], ["Do · 55 min", "Check every live demo link loads."], ["Wrap-up · 5 min", "Write 1 thing learned and 1 thing still unclear"]], "rest": false}, {"date": "2027-03-06", "wk": 12, "dn": "Sat", "tasks": [["Rest · optional", "20 minutes of flashcards if you want"]], "rest": true}, {"date": "2027-03-07", "wk": 12, "dn": "Sun", "tasks": [["Mock · 2 h", "Full loop, part 1: 2 coding problems back to back"], ["Build · 2 h", "Full loop, part 2: 1 system design"], ["System design · 1.5 h", "Full loop, part 3: 1 behavioural round"], ["Resume · 1 h", "Review all four; write your next 4-week plan"], ["Review · 30 min", "Weekly review"]], "rest": false}], "apple": {"1": [["Best Time to Buy and Sell Stock", "best-time-to-buy-and-sell-stock", "E", "Apple · asked 60% freq"], ["Rotate Array", "rotate-array", "M", "Apple · asked 51% freq"], ["Group Anagrams", "group-anagrams", "M", "Apple · asked 66% freq"], ["Longest Common Prefix", "longest-common-prefix", "E", "Apple · asked 51% freq"], ["String Compression", "string-compression", "M", "Apple · asked 51% freq"], ["3Sum", "3sum", "M", "Apple · asked 51% freq"]], "2": [["Longest Substring Without Repeating Characters", "longest-substring-without-repeating-characters", "M", "Apple · asked 60% freq"], ["Subarray Product Less Than K", "subarray-product-less-than-k", "M", "Apple · asked 60% freq"], ["Reverse Linked List", "reverse-linked-list", "E", "Apple · asked 51% freq"], ["Merge Intervals", "merge-intervals", "M", "Apple · asked 66% freq"], ["Insert Delete GetRandom O(1)", "insert-delete-getrandom-o1", "M", "Apple · asked 60% freq"]], "3": [["LRU Cache", "lru-cache", "M", "Apple · asked 78% freq"], ["Time Based Key-Value Store", "time-based-key-value-store", "M", "Apple · asked 60% freq"], ["Snapshot Array", "snapshot-array", "M", "Apple · asked 66% freq"], ["Random Pick with Weight", "random-pick-with-weight", "M", "Apple · asked 51% freq"]], "4": [["Binary Search Tree to Greater Sum Tree", "binary-search-tree-to-greater-sum-tree", "M", "Apple · asked 51% freq"], ["Lowest Common Ancestor of a Binary Tree III", "lowest-common-ancestor-of-a-binary-tree-iii", "M", "Apple · asked 51% freq"], ["Last Stone Weight", "last-stone-weight", "E", "Apple · asked 51% freq"]], "5": [["Number of Islands", "number-of-islands", "M", "Apple · asked 51% freq"], ["Course Schedule II", "course-schedule-ii", "M", "Apple · asked 51% freq"], ["Word Ladder", "word-ladder", "H", "Apple · asked 66% freq"]], "6": [["Meeting Rooms III", "meeting-rooms-iii", "H", "Apple · asked 71% freq"], ["Minimum Cost to Hire K Workers", "minimum-cost-to-hire-k-workers", "H", "Apple · asked 100% freq"]], "7": [["House Robber", "house-robber", "M", "Apple · asked 71% freq"]], "8": [["Longest Common Subsequence", "longest-common-subsequence", "M", "Apple · asked 71% freq"], ["Last Stone Weight II", "last-stone-weight-ii", "M", "Apple · asked 75% freq"]]}, "questions": {"PayLedger": ["What is double-entry bookkeeping and how does your ledger use it?", "Why integer paise instead of floats?", "What race condition did the row locks prevent?", "Why lock wallet rows in a fixed order?", "What is an idempotency key and why a unique index?", "Which isolation level does MySQL use here and what does it allow?", "How did the 50-transfer test prove correctness?"], "Voice Khata": ["Why can you not trust an LLM with the amount?", "How does your check reject an amount the speaker never said?", "Why an append-only ledger?", "What happens when the same request arrives twice?", "Why SQLite? When would you move off it?"], "Kural RAG": ["What is BM25 and what does it miss?", "What do embeddings add?", "Why a cross-encoder reranker?", "What does \"correct verse in top 5 for 97/100\" measure?", "How does the citation check work?", "What did you personally build?"], "Barclays and C-DAC": ["How did the Node backend talk to Jira?", "What did the Weekly Focus view show and why?", "How was the dashboard handed over?", "C-DAC BOSS site: what stack, what was hard, what does \"testing ahead of launch\" mean?"]}, "method": [["Reading a chapter or video (4 steps)", ["Preview (5 min): read headings and summary, write 3 questions you want answered.", "Read or watch (40 min): one topic only, pause every 10 minutes.", "Close the book and explain (10 min): say what X is, why it exists, and what breaks without it. If you get stuck, re-read that part.", "Make 3 flashcards (question → answer).", "Rule: watching is not learning. No video without step 3."]], ["Solving a problem (the 20-minute rule)", ["Read it and write 2–3 examples by hand (5 min).", "State the brute force and its complexity (5 min).", "Try to improve it for 15–20 min. No peeking.", "Stuck? Read only the hint or topic tag, then try 10 more minutes.", "Still stuck? Read the solution, then close it and code it from scratch.", "Write 3 lines: pattern, key trick, complexity.", "Tick Redo and re-solve cold after 1 day, 1 week and 3 weeks."]], ["Two-hour weekday", ["60 min learn (the train is a good place), 55 min do, 5 min wrap-up.", "Saturday is a rest day. Do not skip it; shift the plan, not your sleep."]], ["Resources", ["NeetCode roadmap: https://neetcode.io/roadmap", "CS50x: https://cs50.harvard.edu/x", "OSTEP: https://pages.cs.wisc.edu/~remzi/OSTEP/", "SQLBolt: https://sqlbolt.com", "System Design Primer: https://github.com/donnemartin/system-design-primer", "Karpathy Zero to Hero: https://karpathy.ai/zero-to-hero.html", "Claude docs: https://docs.claude.com"]]]};
+const KEY = 'asmitha-foundations-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const now = new Date(); const todayISO = isoOf(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+const fmtLong = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long'});
+const LC = s => 'https://leetcode.com/problems/' + s + '/';
+const DL = {E: 'Easy', M: 'Med', H: 'Hard'};
+const tid = (di, ti) => 't-' + DATA.days[di].date + '-' + ti;
+const reqIds = di => DATA.days[di].rest ? [] : DATA.days[di].tasks.map((_, ti) => tid(di, ti));
+const doneOf = ids => ids.filter(id => state[id]).length;
+const dayDone = di => { const ids = reqIds(di); return ids.length > 0 && doneOf(ids) === ids.length; };
+const daysOfWeek = n => DATA.days.map((d, i) => [d, i]).filter(x => x[0].wk === n).map(x => x[1]);
+const weekIds = n => daysOfWeek(n).flatMap(reqIds);
+const allApple = Object.values(DATA.apple).flat();
+
+function box(id, label, text){
+  const l = document.createElement('label'); l.className = 't';
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!state[id];
+  c.addEventListener('change', () => { if (c.checked) state[id] = 1; else delete state[id]; save(); refresh(); });
+  const s = document.createElement('span');
+  if (label) { const b = document.createElement('span'); b.className = 'lbl'; b.textContent = label; s.append(b); }
+  s.append(document.createTextNode(text));
+  l.append(c, s); return l;
+}
+function prow([title, slug, d, note]){
+  const row = document.createElement('div'); row.className = 'pr' + (state['p-' + slug] ? ' done' : '');
+  const c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!state['p-' + slug]; c.setAttribute('aria-label', 'Solved ' + title);
+  c.addEventListener('change', () => { if (c.checked) state['p-' + slug] = todayISO; else delete state['p-' + slug]; save(); refresh(); });
+  const a = document.createElement('a'); a.href = LC(slug); a.target = '_blank'; a.rel = 'noopener'; a.textContent = title;
+  const b = document.createElement('span'); b.className = 'd ' + d; b.textContent = DL[d] || d;
+  const r = document.createElement('button'); r.type = 'button'; r.className = 'redo' + (state['r-' + slug] ? ' on' : ''); r.textContent = 'Redo';
+  r.addEventListener('click', () => { if (state['r-' + slug]) delete state['r-' + slug]; else state['r-' + slug] = 1; save(); refresh(); });
+  row.append(c, a, b, r); return row;
+}
+function ring(p){ const C = 2 * Math.PI * 13; return '<svg class="ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="17" cy="17" r="13" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - p) + '" transform="rotate(-90 17 17)"/></svg>'; }
+
+const first = DATA.days[0].date, last = DATA.days[DATA.days.length - 1].date;
+const curWeekObj = DATA.weeks.find(w => todayISO >= w.start && todayISO <= w.end);
+let todayIdx = DATA.days.findIndex(d => d.date === todayISO);
+if (todayIdx < 0) todayIdx = todayISO < first ? 0 : -1;
+
+const openState = {};
+function renderWeeks(){
+  const el = document.getElementById('weeks');
+  el.querySelectorAll('details').forEach((d, i) => openState[i] = d.open);
+  el.innerHTML = '';
+  DATA.weeks.forEach((w, i) => {
+    const ids = weekIds(w.n), dn = doneOf(ids);
+    const cur = curWeekObj && curWeekObj.n === w.n;
+    const d = document.createElement('details'); d.className = 'week' + (cur ? ' current' : '');
+    d.open = i in openState ? openState[i] : (cur || (!curWeekObj && todayISO < first && i === 0));
+    const past = todayISO > w.end;
+    const tag = cur ? '<span class="tag">This week</span>' : (past && dn < ids.length ? '<span class="tag warn">Catch up</span>' : (past ? '<span class="tag past">Done</span>' : ''));
+    const sm = document.createElement('summary');
+    sm.innerHTML = '<span class="n">' + (w.n === 0 ? 'W0' : 'W' + w.n) + '</span>' + ring(ids.length ? dn / ids.length : 0) + '<span class="ttl">' + w.title + ' ' + tag + '<small>' + fmt(w.start) + ' – ' + fmt(w.end) + '</small></span><span class="pct">' + dn + '/' + ids.length + '</span>';
+    d.append(sm);
+    const b = document.createElement('div'); b.className = 'body';
+    const g = document.createElement('p'); g.className = 'goal'; g.textContent = 'Goal: ' + w.goal; b.append(g);
+    if (DATA.apple[w.n]) { const h = document.createElement('h4'); h.textContent = 'Apple problems this week'; b.append(h); DATA.apple[w.n].forEach(p => b.append(prow(p))); }
+    daysOfWeek(w.n).forEach(di => {
+      const day = DATA.days[di];
+      const h = document.createElement('div'); h.className = 'dayh'; h.innerHTML = '<b>' + day.dn + '</b><span>' + fmt(day.date) + '</span>'; b.append(h);
+      day.tasks.forEach((t, ti) => b.append(box(tid(di, ti), t[0], t[1])));
+    });
+    d.append(b); el.append(d);
+  });
+}
+function renderToday(){
+  const list = document.getElementById('today-list'); list.innerHTML = '';
+  const tag = document.getElementById('today-tag'), when = document.getElementById('today-when');
+  if (todayIdx < 0) { tag.textContent = 'Plan complete'; when.textContent = 'Keep solving 2 problems a day and keep interviewing.'; return; }
+  const day = DATA.days[todayIdx];
+  tag.textContent = day.date === todayISO ? (day.wk === 0 ? 'Week 0' : 'Week ' + day.wk) : 'Starts ' + fmt(day.date);
+  when.textContent = fmtLong(day.date) + (day.rest ? ' · rest day' : '');
+  day.tasks.forEach((t, ti) => list.append(box(tid(todayIdx, ti), t[0], t[1])));
+  const ap = DATA.apple[day.wk];
+  if (ap && !day.rest) { const h = document.createElement('h4'); h.textContent = 'This week\'s Apple problems'; list.append(h); ap.forEach(p => list.append(prow(p))); }
+}
+function streakDays(){
+  let n = 0; let i = DATA.days.findIndex(d => d.date === todayISO);
+  if (i < 0) i = todayISO > last ? DATA.days.length - 1 : -1;
+  if (i < 0) return 0;
+  if (!DATA.days[i].rest && !dayDone(i) && DATA.days[i].date === todayISO) i--;
+  for (; i >= 0; i--) { if (DATA.days[i].rest) continue; if (dayDone(i)) n++; else break; }
+  return n;
+}
+const qtabs = document.getElementById('qtabs'), qpanel = document.getElementById('qpanel');
+let qsel = Object.keys(DATA.questions)[0];
+function renderQ(){
+  qtabs.innerHTML = '';
+  Object.keys(DATA.questions).forEach(k => {
+    const ids = DATA.questions[k].map((_, j) => 'q-' + k + '-' + j);
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === qsel);
+    b.textContent = k + ' ' + doneOf(ids) + '/' + ids.length; b.onclick = () => { qsel = k; renderQ(); }; qtabs.append(b);
+  });
+  qpanel.innerHTML = ''; DATA.questions[qsel].forEach((q, j) => qpanel.append(box('q-' + qsel + '-' + j, '', q)));
+}
+function renderApple(){
+  const el = document.getElementById('apple'); el.innerHTML = '';
+  Object.keys(DATA.apple).forEach(w => {
+    const card = document.createElement('div'); card.className = 'card';
+    const h = document.createElement('h4'); h.style.marginTop = '0'; h.textContent = 'Week ' + w; card.append(h);
+    DATA.apple[w].forEach(p => card.append(prow(p))); el.append(card);
+  });
+}
+function renderMethod(){
+  const el = document.getElementById('method'); el.innerHTML = '';
+  DATA.method.forEach(([t, items]) => {
+    const c = document.createElement('div'); c.className = 'card';
+    const h = document.createElement('h3'); h.style.cssText = 'margin:0 0 6px;font-size:16px'; h.textContent = t; c.append(h);
+    const ul = document.createElement('ul'); ul.className = 'out';
+    items.forEach(x => { const li = document.createElement('li'); const m = x.match(/^(.*?)(https?:\/\/\S+)$/);
+      if (m) { li.append(document.createTextNode(m[1])); const a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[2]; li.append(a); } else li.textContent = x; ul.append(li); });
+    c.append(ul); el.append(c);
+  });
+}
+function refresh(){
+  renderWeeks(); renderToday(); renderQ(); renderApple();
+  const wn = curWeekObj ? curWeekObj.n : (todayISO < first ? 0 : 12);
+  const ids = weekIds(wn);
+  document.getElementById('s-week').textContent = curWeekObj || todayISO < first ? doneOf(ids) + '/' + ids.length : 'Done';
+  document.getElementById('s-week-s').textContent = DATA.weeks[wn].title;
+  const ad = doneOf(allApple.map(p => 'p-' + p[1]));
+  document.getElementById('s-ap').textContent = ad + '/' + allApple.length;
+  document.getElementById('s-ap-bar').style.width = (100 * ad / allApple.length) + '%';
+  const all = [...DATA.days.flatMap((_, i) => reqIds(i)), ...allApple.map(p => 'p-' + p[1]), ...Object.keys(DATA.questions).flatMap(k => DATA.questions[k].map((_, j) => 'q-' + k + '-' + j))];
+  const pct = Math.round(100 * doneOf(all) / all.length);
+  document.getElementById('s-pct').textContent = pct + '%'; document.getElementById('s-bar').style.width = pct + '%';
+  document.getElementById('s-streak').textContent = streakDays();
+}
+const tabs = document.querySelectorAll('#viewtabs button');
+function showView(v){ tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); ['weeks', 'apple', 'resume', 'method'].forEach(x => document.getElementById('v-' + x).hidden = x !== v); }
+tabs.forEach(b => b.addEventListener('click', () => { showView(b.dataset.v); history.replaceState(null, '', '#' + b.dataset.v); }));
+showView(['weeks', 'apple', 'resume', 'method'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'weeks');
+document.getElementById('export').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type: 'application/json'}));
+  a.download = 'foundations-progress.json'; a.click(); URL.revokeObjectURL(a.href);
+};
+const imp = document.getElementById('importfile');
+document.getElementById('import').onclick = () => imp.click();
+imp.onchange = () => { const f = imp.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const o = JSON.parse(r.result); if (o && typeof o === 'object') { state = o; save(); refresh(); } } catch (e) { alert('That file is not a valid progress export.'); } };
+  r.readAsText(f); };
+renderMethod(); refresh();
+</script>
+</body>
+</html>
