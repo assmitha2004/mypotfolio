@@ -540,7 +540,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
 <span class="p">~ %</span> npm test --prefix payledger<br>
 <span class="ok">✓ 43 passed</span> <span class="dim">real MySQL · GitHub Actions green</span><br>
 <span class="p">~ %</span> npm run parse -- "Ravi anna ku 250 arisi"<br>
-<span class="ok">draft: credit ₹250 · Ravi anna · rice</span> <span class="dim">voice-khata (wip)</span><br>
+<span class="ok">draft: credit ₹250 · Ravi anna · rice</span> <span class="dim">voice-khata</span><br>
 <span class="p">~ %</span> ./transfer --concurrent 50 --amount 10<br>
 <span class="y">accepted 10/50 · ledger balanced</span><br>
 <span class="p">~ %</span> <span class="cursor" aria-hidden="true"></span>
@@ -609,7 +609,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
     <div class="jump">
       <a href="#p-pay"><i style="background:#123b34;color:#d9f99d">₹</i>PayLedger</a>
       <a href="#p-rag"><i style="background:#9e3f24">அ</i>Kural RAG</a>
-      <a href="#p-vk"><i style="background:#0f5132">க</i>Voice Khata <span class="ip">In progress</span></a>
+      <a href="#p-vk"><i style="background:#0f5132">க</i>Voice Khata</a>
     </div>
 
     <!-- PayLedger, in PayLedger's own design -->
@@ -735,13 +735,12 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
     <article class="proj th-khata" id="p-vk" data-name="Voice Khata" data-color="#0f5132">
       <div class="appbar">
         <div class="vk-brand"><span class="vk-mark" aria-hidden="true">க</span> Voice Khata</div>
-        <span class="badge-ip">In progress</span>
         <span class="url">voice-khata-vsw9.onrender.com</span>
       </div>
       <div class="pgrid">
         <div class="story">
           <h3>Speak it. It's in the khata.</h3>
-          <p class="kind">A voice-first credit notebook for small shops. <b style="color:var(--warn)">Currently building.</b></p>
+          <p class="kind">A voice-first credit notebook for small shops.</p>
           <div class="what"><b>What it does</b><p>Corner shops still keep credit in a paper notebook. Here the shopkeeper just says <i>"Ravi anna ku 250, arisi"</i> in Tamil, Tanglish or English; the app drafts the entry and one tap saves it. Ask <i>"Ravi anna evlo tharanum?"</i> and it answers what he owes and why. Each customer gets a private link with their balance and a Pay by UPI button.</p></div>
           <ul>
             <li>The AI never decides numbers: it only quotes the words it heard, and code turns them into paise and rejects any amount that wasn't said.</li>
@@ -759,7 +758,7 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
             <a class="btn blue" href="https://voice-khata-vsw9.onrender.com">Open live preview</a>
             <a class="btn plain" href="https://github.com/assmitha2004/voice-khata">View code</a>
           </div>
-          <p style="color:var(--muted);font-size:13px;margin-top:10px">Work in progress. The preview runs on a free server, so the first load can take up to a minute.</p>
+          <p style="color:var(--muted);font-size:13px;margin-top:10px">The preview runs on a free server, so the first load can take up to a minute.</p>
         </div>
         <div class="stage">
           <div class="phone">
@@ -821,10 +820,10 @@ footer{text-align:center; color:var(--muted); font-size:13px; padding:40px 0 10p
         <div class="v">286</div>
       </div>
       <div class="widget glass">
-        <div class="k">Building now</div>
+        <div class="k">Latest project</div>
         <h3>Voice Khata</h3>
-        <p>A voice-first credit notebook for small shops. In progress.</p>
-        <div class="v" style="font-size:22px;color:#8a5300">In progress</div>
+        <p>A voice-first credit notebook for small shops. Live preview.</p>
+        <div class="v" style="font-size:22px;color:#0f5132">Live</div>
       </div>
       <div class="widget glass wide">
         <div class="k">Leadership</div>
@@ -1097,7 +1096,7 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
     {t:'Resume',s:'Download PDF',h:'Asmitha_AG_Resume.pdf',c:'#FF375F',i:'CV',k:'resume cv pdf download'},
     {t:'LeetCode',s:'leetcode.com/u/asmitha_gopichander',h:'https://leetcode.com/u/asmitha_gopichander',c:'#FF9F0A',i:'LC',k:'leetcode dsa problems'},
     {t:'PayLedger',s:'Live app',h:'https://digital-wallet-coral-theta.vercel.app',c:'#123b34',i:'₹',k:'payledger wallet payments project'},
-    {t:'Voice Khata',s:'In progress · live preview',h:'https://voice-khata-vsw9.onrender.com',c:'#0f5132',i:'க',k:'voice khata ledger credit shop project'},
+    {t:'Voice Khata',s:'Live preview',h:'https://voice-khata-vsw9.onrender.com',c:'#0f5132',i:'க',k:'voice khata ledger credit shop project'},
     {t:'Kural RAG',s:'Live app',h:'https://kural-rag.vercel.app',c:'#9e3f24',i:'அ',k:'kural rag thirukkural search tamil project'}
   ];
   var input=document.getElementById('spot-in'), out=document.getElementById('results'), sel=0, cur=items;
